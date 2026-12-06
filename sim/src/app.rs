@@ -161,6 +161,7 @@ impl<'a> App<'a> {
     pub fn is_key_locked(&self) -> bool { self.locked }
     pub fn is_monitor(&self) -> bool { false }
     pub fn is_transmitting(&self) -> bool { self.tx }
+    pub fn ptt_debug(&self) -> u8 { if self.tx { 1 } else { 0 } }
 
     pub fn last_signal_side(&self) -> Option<usize> { None }
     pub fn last_signal_fade(&self) -> u8 { self.fade }

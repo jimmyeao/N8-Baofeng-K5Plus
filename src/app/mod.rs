@@ -806,6 +806,11 @@ impl<'a> App<'a> {
     /// N8 (0.14.1): Sicherung – sendet das Gerät, obwohl die PTT schon 50 Schleifen (≥ 100 ms)
     /// losgelassen ist und weder VOX, Ruftontaste noch eine App senden, wird das Senden beendet.
     /// So kann ein verpasster Loslass-Moment den Träger nicht stehen lassen.
+    /// N8 Test: Bit 0 PTT-Leitung gedrückt, Bit 1 VOX sendet, Bit 2 Ruftontaste sendet
+    pub fn ptt_debug(&self) -> u8 {
+        self.radio.ptt_asserted() as u8 | (self.vox_active as u8) << 1 | (self.rtone_self_keyed as u8) << 2
+    }
+
     pub fn ptt_failsafe(&mut self, syst: &mut SYST) {
         let keyed_elsewhere = self.vox_active
             || self.rtone_self_keyed

@@ -75,6 +75,8 @@ const SMALL_PITCH: i32 = 5;
 #[derive(Clone, Copy, PartialEq)]
 pub(super) struct Snapshot {
     is_transmitting: bool,
+    /// N8 Test: Bit 0 PTT-Leitung gedrückt, Bit 1 VOX sendet, Bit 2 Ruftontaste sendet
+    ptt_dbg: u8,
     receiving: bool,
     power_save: bool,
     dual_standby: bool,
@@ -197,6 +199,7 @@ impl Snapshot {
         };
         Snapshot {
             is_transmitting,
+            ptt_dbg: app.ptt_debug(),
             receiving: app.is_monitor() || app.rssi_open(),
             power_save: app.power_save_active(),
             dual_standby: app.dual_standby_enabled(),
@@ -298,7 +301,7 @@ where
         cache.meter = [None; 2];
     } else if !overlay_active {
         let prev = cache.structural.as_ref().unwrap(); // Some, since !first_frame here
-        if prev.flags() != snap.flags() {
+        if prev.flags() != snap.flags() || prev.ptt_dbg != snap.ptt_dbg {
             draw_flags(lcd, app);
         }
         if snap.is_transmitting {
@@ -928,6 +931,14 @@ where
     // wo beim N8-GD-88 „DMR AFU“ steht: Bandbreite und Funkdienst des aktiven Kanals
     let m = app.master_index();
     let band = band_tag(shown_freq(app, m));
+    // N8 Test: Zustand der PTT-Leitung (P), VOX (V) und Ruftontaste (T) beim Fehlersuchen
+    let dbg = app.ptt_debug();
+    for (k, l) in [(1u8, "P"), (2, "V"), (4, "T")] {
+        if dbg & k != 0 {
+            text(lcd, l, &FONT_6X10, x, baseline, ALERT);
+            x += 2 * SMALL_W;
+        }
+    }
     for (on, label) in [
         (true, mode_label(app, m)),
         (!band.is_empty(), band),
