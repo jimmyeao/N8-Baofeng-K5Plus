@@ -265,8 +265,8 @@ where
     fill(lcd, 2, SMALL_BOTTOM + 1, SCREEN_W - 4, 1, HAIR);
     // Tastenzeile wie beim N8-GD-88
     fill(lcd, 0, SOFT_TOP, SCREEN_W, SCREEN_H - SOFT_TOP, SOFT_BG);
-    text(lcd, "MENU Menue", &FONT_5X8, 3, SOFT_TOP + 8, DIM);
-    text_right(lcd, "A/B Wechsel", &FONT_5X8, SCREEN_W - 3, SOFT_TOP + 8, DIM);
+    text(lcd, "MENU Menu", &FONT_5X8, 3, SOFT_TOP + 8, DIM);
+    text_right(lcd, "A/B Switch", &FONT_5X8, SCREEN_W - 3, SOFT_TOP + 8, DIM);
     draw_scale(lcd);
 
     draw_flags(lcd, app);
@@ -354,9 +354,9 @@ where
     // Hinweiskarte zuletzt, damit sie über der fertigen Anzeige liegt
     if overlay_active {
         if app.tx_prohibited() {
-            draw_overlay(lcd, "SENDEN GESPERRT", ALERT);
+            draw_overlay(lcd, "TX INHIBITED", ALERT);
         } else {
-            draw_overlay(lcd, "KEINE KANAELE", AMBER);
+            draw_overlay(lcd, "NO CHANNELS", AMBER);
         }
     }
 }
@@ -686,14 +686,14 @@ where
     let ab = if l.side == 0 { "A" } else { "B" };
     let mut line: TextBuf<24> = TextBuf::new();
     let color = if l.tx {
-        line.write_str("Senden auf ").ok();
+        line.write_str("Sending on ").ok();
         line.write_str(ab).ok();
         ALERT
     } else if l.side == u8::MAX {
-        line.write_str("Noch kein Signal").ok();
+        line.write_str("No signal yet").ok();
         DIM
     } else {
-        line.write_str(if l.live { "Empfang auf " } else { "Zuletzt " }).ok();
+        line.write_str(if l.live { "Receive on " } else { "Last " }).ok();
         line.write_str(ab).ok();
         line.write_str("  ").ok();
         crate::ui::sdec(&mut line, l.dbm);
@@ -879,7 +879,7 @@ where
         render_tx_timer(lcd, app);
     } else {
         let rx = app.is_monitor() || app.rssi_open();
-        let (label, bg, fg) = if rx { ("RX", GREEN, STATUS_FG) } else { ("RUHE", STATUS_FG, STATUS_BG) };
+        let (label, bg, fg) = if rx { ("RX", GREEN, STATUS_FG) } else { ("IDLE", STATUS_FG, STATUS_BG) };
         fill(lcd, 0, 0, x - 2, STATUS_HEIGHT, bg);
         text(lcd, label, &FONT_6X10, 3, baseline, fg);
     }

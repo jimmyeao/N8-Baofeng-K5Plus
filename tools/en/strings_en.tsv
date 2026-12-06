@@ -1,0 +1,106 @@
+# German -> English for N8-K5Plus UI text. One pair per line: German<TAB>English.
+# Text is the raw source between the quotes (keep \x01.. prefixes and \x1f).
+# Rule: English is no longer than German (screen width, 60K flash),
+# except group titles, which the UI wraps.
+  Abbruch 	  Abort   
+  ca. 	  ~   
+ Daten 	 Data  
+Hub 	Dev 
+1Mod 2Vst 3Pol 4Pre 6NF	1Mod 2Gn 3Pol 4Pre 6AF
+6 zurueck  0 Frequenz	6 back  0 frequency
+: noch nichts	: nothing yet
+FSK 1,2k	FSK 1.2k
+NF an PA0 (Mikro/VOX)	AF on PA0 (mic/VOX)
+Pegel 	Level 
+Roh	Raw
+Ruhe  	Idle  
+Warte auf APRS ...	Waiting for APRS..
+1-8 oeffnen  EXIT zurueck	1-8 open  EXIT back
+A und B abwechselnd hoeren	Listen A and B in turn
+A/B Wechsel	A/B Switch
+ADRESSE 	ADDRESS 
+AKKU	BATT
+AKTIVE SEITE	ACTIVE SIDE
+Ablage in MHz	Offset in MHz
+Ablage-Richtung +/-	Offset dir. +/-
+Akkuanzeige abgleichen	Calibrate batt. gauge
+Akkuspannung jetzt	Batt. voltage now
+Automatische Tastensperre	Automatic key lock
+Band, Ort, Akku, Version	Band, QTH, batt, version
+Band-Taste kurz	Band key short
+Band-Taste lang	Band key long
+Bandbreite weit/schmal	Bandwidth wide/narrow
+Breitengrad (Satellit)	Latitude (satellite)
+CTCSS/DCS, Suchlauf	CTCSS/DCS, scan
+Displaylicht aus nach	Backlight off after
+EINSTELLUNGEN	SETTINGS
+Ein-|stellen	Set-|tings
+Empfang auf 	Receive on 
+FEHLER NR. 	ERROR NO. 
+Feinabstimmung (USB)	Fine tuning (USB)
+Feste Leistung (Schaetzw.)	Fixed power (estimated)
+Funkchip-Kennung	Radio chip ID
+KANAL L/M/H	CHAN L/M/H
+KEINE KANAELE	NO CHANNELS
+Kanaele	Chan-|nels
+Kanal-Leistung L/M/H	Channel power L/M/H
+Kein Senden wenn belegt	No TX when busy
+Kennung beim Senden	ID sent on TX
+Laengengrad (Satellit)	Longitude (satellite)
+Licht, Tastensperre	Light, key lock
+MENU Menue	MENU Menu
+MENUE	MENU
+MENUE\x1fApps im Flasher aufspielen	MENU\x1fInstall apps via flasher
+Mikrofon lauter/leiser	Mic louder/quieter
+NEUSTART NACH FEHLER	RESTART AFTER ERROR
+Noch kein Signal	No signal yet
+PANIK	PANIC
+PLATINE	BOARD
+Pieptoene, VOX, Roger	Beeps, VOX, roger
+Platine, Funkchip	Board, radio chip
+RUHE	IDLE
+Rauschen am Ende weg	Cut squelch tail
+Rauschsperre 0-9	Squelch 0-9
+Relais-Nachlauf filtern	Filter repeater tail
+Relais-Rufton	Repeater tone
+Roger-Piep am Ende	Roger beep at end
+Satel-|lit	Satel-|lite
+Schrittweite im VFO	VFO step size
+Seitentaste 1 kurz	Side key 1 short
+Seitentaste 1 lang	Side key 1 long
+Seitentaste 2 kurz	Side key 2 short
+Seitentaste 2 lang	Side key 2 long
+Seitentasten belegen	Assign side keys
+Sendebereich (CE HAM)	TX range (CE HAM)
+Senden auf 	Sending on 
+Senden ganz sperren	Block TX entirely
+Senden: aktive Seite/A/B	TX: active side/A/B
+Sendezeit-Begrenzung	TX time limit
+SENDEN GESPERRT	TX INHIBITED
+Spek-|trum	Spec-|trum
+Sprachgesteuert senden	Voice-operated TX
+Sprachverschleierung	Voice scrambler
+Squelch, Leistung, Ablage	Squelch, power, offset
+Startmelodie	Boot melody
+Stromsparen beim Empfang	Power saving on RX
+Such-|lauf	Search
+Suchlauf-Fortsetzung	Scan resume mode
+Tastentoene	Key beeps
+Ton-|Suche	Tone|Scan
+Ton/DCS beim Empfang	Tone/DCS on RX
+Ton/DCS beim Senden	Tone/DCS on TX
+UKW-|Radio	FM|Radio
+VOX-Empfindlichkeit	VOX sensitivity
+VOX-Nachlaufzeit	VOX hang time
+WERK	DFLT
+Werkseinstellungen	Factory defaults
+ZEILE 	LINE  
+Ziel-Kennung	Target ID
+Zuletzt 	Last 
+Zwei Frequenzen hoeren	Listen to two freqs
+\x01FUNK	\x01RADIO
+\x02DOPPELEMPFANG	\x02DUAL WATCH
+\x04ANZEIGE	\x04DISPLAY
+\x05TASTEN	\x05KEYS
+\x06KENNUNG (ANI)	\x06IDENT (ANI)
+\x08TON & SUCHLAUF	\x08TONE & SCAN

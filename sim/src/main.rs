@@ -270,31 +270,31 @@ fn main() {
         }
     }
     let shots: [(&str, &str, &'static [(&'static str, &'static str)], usize, bool); 6] = [
-        ("einstellungen", "EINSTELLUNGEN\x1fZwei Frequenzen hoeren", &[
-            ("\x01FUNK", ""), ("\x08TON & SUCHLAUF", ""), ("\x02DOPPELEMPFANG", ""),
-            ("\x03AUDIO", ""), ("\x04ANZEIGE", ""), ("\x05TASTEN", ""), ("\x06KENNUNG (ANI)", ""),
+        ("einstellungen", "SETTINGS\x1fBand, QTH, batt, version", &[
+            ("\x01RADIO", ""), ("\x08TONE & SCAN", ""), ("\x02DUAL WATCH", ""),
+            ("\x03AUDIO", ""), ("\x04DISPLAY", ""), ("\x05KEYS", ""), ("\x06ID (ANI)", ""),
             ("\x07SYSTEM & INFO", ""),
         ], 2, false),
-        ("einstellungen-radio", "FUNK\x1fFeste Leistung (Schaetzw.)", &[
+        ("einstellungen-radio", "RADIO\x1fFixed power (estimated)", &[
             ("01 SQL", "3"), ("02 STEP", "12.5K"), ("03 TOT", "60S"), ("04 SAVE", "ON"),
             ("05 BCL", "OFF"), ("06 TXINH", "OFF"), ("07 W/N", "NAR"), ("08 PWR", "HIGH"),
             ("09 PWR-W", "0.5W"), ("10 SHIFT", "OFF"), ("11 OFFSET", "0.000"),
         ], 8, true),
-        ("einstellungen-dw", "DOPPELEMPFANG\x1fSenden: aktive Seite/A/B", &[
-            ("17 TDR", "ON"), ("18 TDR-AB", "AKTIVE SEITE"),
+        ("einstellungen-dw", "DUAL WATCH\x1fListen A and B in turn", &[
+            ("17 TDR", "ON"), ("18 TDR-AB", "ACTIVE SIDE"),
         ], 1, false),
-        ("einstellungen-audio", "AUDIO\x1fMikrofon lauter/leiser", &[
+        ("einstellungen-audio", "AUDIO\x1fCalibrate batt. gauge", &[
             ("19 BEEP", "ON"), ("20 VOX", "OFF"), ("21 VOXLV", "3"), ("22 VOXDLY", "1.0S"),
             ("23 RTONE", "1750HZ"), ("24 STE", "ON"), ("25 RPTRL", "0.0S"), ("26 ROGER", "OFF"),
-            ("27 MICGN", "+2"),
+            ("27 MICGN", "DFLT"),
         ], 8, true),
-        ("einstellungen-tasten", "TASTEN\x1fSeitentaste 1 kurz", &[
+        ("einstellungen-tasten", "KEYS\x1fSquelch, power, offset", &[
             ("30 S1-SH", "MONITOR"), ("31 S1-LG", "FM RADIO"), ("32 S2-SH", "POWER"),
             ("33 S2-LG", "SEARCH"), ("34 BND-SH", "SCAN"), ("35 BND-LG", "LIGHT"),
         ], 0, false),
-        ("einstellungen-system", "SYSTEM & INFO\x1fAkkuspannung jetzt", &[
+        ("einstellungen-system", "SYSTEM & INFO\x1fBatt. voltage now", &[
             ("38 FLOCK", "CE HAM"), ("39 LAT", "52.52"), ("40 LON", "13.40"), ("41 BATCAL", "8.12V"),
-            ("42 BOOTSND", "ON"), ("43 AKKU", "8.12V"), ("44 VER", "v0.13.1"), ("45 PLATINE", "YP07 FD6818B"),
+            ("42 BOOTSND", "ON"), ("43 BATT", "8.12V"), ("44 VER", "v0.13.1"), ("45 BOARD", "YP07 FD6818B"),
             ("46 CHIPID", "0x4829"), ("47 RESET", ""),
         ], 5, false),
     ];

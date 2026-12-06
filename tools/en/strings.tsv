@@ -1,0 +1,336 @@
+1	apps/aprs/src/main.rs	  Abbruch 
+1	apps/aprs/src/main.rs	  ca. 
+1	apps/aprs/src/main.rs	 CRC 
+1	apps/aprs/src/main.rs	 Daten 
+1	apps/aprs/src/main.rs	 FE
+1	apps/aprs/src/main.rs	 FM
+1	apps/aprs/src/main.rs	 Hz
+1	apps/spectrum/src/main.rs	 MHz
+1	apps/aprs/src/main.rs	 Max 
+1	apps/aprs/src/main.rs	 NFM
+1	apps/satellite/track/src/main.rs	 SQL
+1	apps/aprs/src/main.rs	!5130.00N/00700.00E>N8 K5Plus mobil 144.800 MHz
+1	apps/chanmgr/src/main.rs	+ NEW
+7	apps/satellite/list/src/main.rs,apps/satellite/predict/src/main.rs,apps/satellite/track/src/main.rs,apps/settings/menu/src/main.rs,apps/settings/radio/src/main.rs,apps/settings/system/src/main.rs,apps/settings/tone/src/main.rs	../../common.rs
+1	src/hal/crash.rs	.uninit.N8CRASH
+1	src/app/overlay.rs	.uninit.OVERLAY_ARENA
+2	apps/aprs/src/main.rs,apps/settings/common.rs	0123456789ABCDEF
+1	src/ui/list.rs	1-8 oeffnen  EXIT zurueck
+1	apps/aprs/src/main.rs	1Mod 2Vst 3Pol 4Pre 6NF
+1	apps/aprs/src/main.rs	6 zurueck  0 Frequenz
+1	apps/aprs/src/main.rs	: noch nichts
+1	apps/settings/common.rs	A und B abwechselnd hoeren
+1	src/ui/standby.rs	A/B Wechsel
+1	apps/search/src/main.rs	AB BAND  MENU SAVE
+1	apps/chanmgr/src/main.rs	ABCabc2
+1	apps/settings/common.rs	ABR
+1	src/ui/boot.rs	ADRESSE 
+1	apps/settings/common.rs	AKKU
+1	apps/settings/common.rs	AKTIVE SEITE
+2	apps/settings/common.rs,src/device/radio.rs	ALL LOCK
+1	src/ui/standby.rs	AM
+1	apps/settings/common.rs	ANI-TX
+1	src/ui/boot.rs	APP
+1	apps/aprs/src/main.rs	APRS-Test 
+1	src/flash_map.rs	AURA
+1	apps/settings/common.rs	AUTOLK
+1	apps/satellite/track/src/main.rs	AZ
+1	apps/settings/common.rs	Ablage in MHz
+1	apps/settings/common.rs	Ablage-Richtung +/-
+1	apps/settings/common.rs	Akkuanzeige abgleichen
+1	apps/settings/common.rs	Akkuspannung jetzt
+1	apps/settings/common.rs	Automatische Tastensperre
+1	apps/settings/common.rs	BATCAL
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	BCL
+1	apps/settings/common.rs	BEEP
+1	apps/settings/common.rs	BND-LG
+1	apps/settings/common.rs	BND-SH
+1	apps/settings/common.rs	BOOTSND
+1	apps/satellite/list/src/main.rs	Bad record, re-upload
+1	apps/settings/common.rs	Band, Ort, Akku, Version
+1	apps/settings/common.rs	Band-Taste kurz
+1	apps/settings/common.rs	Band-Taste lang
+1	apps/settings/common.rs	Bandbreite weit/schmal
+1	apps/settings/common.rs	Breitengrad (Satellit)
+2	apps/settings/common.rs,src/device/radio.rs	CA HAM
+1	apps/satellite/common.rs	CALB
+1	apps/satellite/list/src/main.rs	CALCULATING...
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	CALL
+1	apps/settings/common.rs	CARR
+2	apps/settings/common.rs,src/device/radio.rs	CE HAM
+2	apps/settings/common.rs,src/device/radio.rs	CE+PMR/FN
+1	src/ui/n8icons.rs	CHANMGR
+1	apps/chanmgr/src/main.rs	CHANNELS
+1	apps/settings/common.rs	CHIPID
+1	src/ui/cps.rs	CPS
+1	apps/settings/common.rs	CTCSS/DCS, Suchlauf
+1	src/ui/standby.rs	CW
+1	src/ui/standby.rs	Cross
+1	apps/aprs/src/main.rs	DB0XYZ-10>APNU19
+1	apps/chanmgr/src/main.rs	DEFdef3
+1	apps/chanmgr/src/main.rs	DEL
+1	apps/scanqt/src/main.rs	DETECTING...
+1	apps/aprs/src/main.rs	DL1ABC-9>APRS
+1	src/ui/scan.rs	DN
+1	apps/satellite/track/src/main.rs	DOP
+1	src/ui/standby.rs	DTCS
+1	src/ui/standby.rs	DTCS-R
+1	src/ui/standby.rs	DUAL
+1	apps/satellite/list/src/main.rs	Date
+1	apps/settings/common.rs	Displaylicht aus nach
+1	apps/settings/common.rs	EINSTELLUNGEN
+2	apps/satellite/list/src/main.rs,apps/satellite/track/src/main.rs	EL
+3	apps/fm/src/main.rs,src/app/overlay.rs,src/ui/n8icons.rs	EMPTY
+1	src/ui/n8icons.rs	Ein-|stellen
+1	src/ui/standby.rs	Empfang auf 
+2	apps/settings/common.rs,src/device/radio.rs	FCC HAM
+1	src/ui/boot.rs	FEHLER NR. 
+1	apps/settings/common.rs	FLOCK
+3	src/app/keyfn.rs,src/ui/n8icons.rs,src/ui/standby.rs	FM
+1	apps/settings/common.rs	FM RADIO
+2	apps/scanqt/src/main.rs,apps/search/src/main.rs	FOUND
+1	apps/chanmgr/src/main.rs	FREQ
+1	apps/aprs/src/main.rs	FSK 1,2k
+1	apps/settings/common.rs	Feinabstimmung (USB)
+1	apps/settings/common.rs	Feste Leistung (Schaetzw.)
+1	apps/settings/common.rs	Firmware-Version
+1	apps/settings/common.rs	Funkchip-Kennung
+2	apps/settings/common.rs,src/device/radio.rs	GB HAM
+1	apps/chanmgr/src/main.rs	GHIghi4
+1	src/app/mod.rs	GIT_VERSION
+2	apps/settings/common.rs,src/device/radio.rs	GMRS/FRS
+1	src/ui/boot.rs	HARDFAULT
+3	apps/chanmgr/src/main.rs,apps/settings/common.rs,src/ui/standby.rs	HIGH
+1	apps/search/src/main.rs	HUNTING...
+1	apps/aprs/src/main.rs	Hub 
+2	apps/settings/common.rs,src/app/overlay.rs	Hz
+1	apps/satellite/track/src/main.rs	IF
+1	apps/chanmgr/src/main.rs	JKLjkl5
+1	apps/settings/common.rs	KANAL L/M/H
+1	src/ui/standby.rs	KEINE KANAELE
+1	src/ui/n8icons.rs	Kanaele
+1	apps/settings/common.rs	Kanal-Leistung L/M/H
+1	apps/settings/common.rs	Kein Senden wenn belegt
+1	apps/settings/common.rs	Kennung beim Senden
+1	apps/settings/common.rs	LAT
+1	src/ui/launcher.rs	LDERR 
+1	apps/settings/common.rs	LIGHT
+1	apps/search/src/main.rs	LISTEN
+1	apps/satellite/track/src/main.rs	LNA
+1	apps/satellite/track/src/main.rs	LNAs
+1	apps/settings/common.rs	LON
+3	apps/chanmgr/src/main.rs,apps/settings/common.rs,src/ui/standby.rs	LOW
+1	apps/settings/common.rs	Laengengrad (Satellit)
+1	apps/settings/common.rs	Licht, Tastensperre
+1	apps/settings/common.rs	MDC1200
+1	src/ui/standby.rs	MENU Menue
+1	apps/scanqt/src/main.rs	MENU SAVE  EXIT
+1	apps/satellite/list/src/main.rs	MENU=OK  EXIT=DEL
+1	src/ui/launcher.rs	MENUE
+1	src/ui/launcher.rs	MENUE\x1fApps im Flasher aufspielen
+1	src/ui/standby.rs	MHz
+1	apps/settings/common.rs	MICGN
+3	apps/chanmgr/src/main.rs,apps/settings/common.rs,src/ui/standby.rs	MID
+1	apps/chanmgr/src/main.rs	MNOmno6
+1	apps/settings/common.rs	MODE
+1	apps/settings/common.rs	MONITOR
+1	apps/settings/common.rs	MS
+1	apps/settings/common.rs	Mikrofon lauter/leiser
+1	apps/aprs/src/main.rs	Min 
+1	src/drivers/fd6818b.rs	N8VARIANT:NRF\0\0\0
+1	src/drivers/fd6818b.rs	N8VARIANT:YP07\0\0
+1	apps/chanmgr/src/main.rs	NAME
+1	apps/satellite/track/src/main.rs	NARR
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	NARROW
+1	apps/satellite/common.rs	NE
+1	src/ui/boot.rs	NEUSTART NACH FEHLER
+1	apps/chanmgr/src/main.rs	NEW
+1	apps/aprs/src/main.rs	NF an PA0 (Mikro/VOX)
+1	src/ui/standby.rs	NFM
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	NONE
+1	src/ui/boot.rs	NRF 
+1	apps/settings/common.rs	NRF FD6818
+1	apps/satellite/common.rs	NW
+1	apps/satellite/list/src/main.rs	No pass in 24h
+1	apps/satellite/list/src/main.rs	No satellites.
+1	src/ui/standby.rs	Noch kein Signal
+3	apps/chanmgr/src/main.rs,apps/settings/common.rs,src/app/overlay.rs	OFF
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	OFFSET
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	ON
+1	apps/satellite/list/src/main.rs	Orbit decayed
+1	apps/spectrum/src/main.rs	PAN 
+1	src/ui/boot.rs	PANIK
+1	apps/satellite/common.rs	PASS
+1	apps/satellite/track/src/main.rs	PASSED
+1	apps/satellite/list/src/main.rs	PASSES
+1	apps/satellite/track/src/main.rs	PGA
+1	apps/settings/common.rs	PLATINE
+2	apps/settings/common.rs,src/device/radio.rs	PMR446
+1	apps/settings/common.rs	POWER
+1	apps/chanmgr/src/main.rs	PQRSpqrs7
+1	apps/satellite/list/src/main.rs	PREDICTING...
+1	src/cps/mod.rs	PROGRAMBF-5RH
+1	src/ui/cps.rs	PROGRAMMING
+1	src/ui/standby.rs	PS
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	PWR
+1	apps/settings/common.rs	PWR-W
+1	apps/aprs/src/main.rs	Pegel 
+1	apps/settings/common.rs	Pieptoene, VOX, Roger
+1	apps/settings/common.rs	Platine, Funkchip
+1	apps/scanqt/src/main.rs	QT SCAN
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	R-CTC
+1	apps/fm/src/main.rs	RDS
+1	apps/settings/common.rs	RESET
+1	apps/settings/common.rs	REVERSE
+1	apps/settings/common.rs	RIT
+1	apps/settings/common.rs	ROGER
+1	apps/settings/common.rs	RPTRL
+1	apps/settings/common.rs	RTONE
+1	src/ui/standby.rs	RUHE
+2	apps/satellite/track/src/main.rs,src/ui/standby.rs	RX
+1	apps/spectrum/src/main.rs	RX 
+1	apps/satellite/track/src/main.rs	RX ONLY
+1	apps/aprs/src/main.rs	Rate 
+1	apps/settings/common.rs	Rauschen am Ende weg
+1	apps/settings/common.rs	Rauschsperre 0-9
+1	apps/settings/common.rs	Relais-Nachlauf filtern
+1	apps/settings/common.rs	Relais-Rufton
+1	apps/settings/common.rs	Roger-Piep am Ende
+1	apps/aprs/src/main.rs	Roh
+1	apps/aprs/src/main.rs	Ruhe  
+1	apps/settings/common.rs	S1-LG
+1	apps/settings/common.rs	S1-SH
+1	apps/settings/common.rs	S2-LG
+1	apps/settings/common.rs	S2-SH
+1	apps/satellite/common.rs	SATD
+1	src/ui/n8icons.rs	SATELLITE
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	SAVE
+1	apps/fm/src/main.rs	SAVE TO
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	SCAN
+1	src/ui/scan.rs	SCAN 
+1	apps/settings/common.rs	SCANMD
+1	src/ui/n8icons.rs	SCANQT
+1	apps/settings/common.rs	SCRM
+1	apps/satellite/common.rs	SE
+3	apps/settings/common.rs,src/app/keyfn.rs,src/ui/n8icons.rs	SEARCH
+1	apps/search/src/main.rs	SEARCH 
+1	apps/fm/src/main.rs	SEEK...
+1	src/ui/standby.rs	SENDEN GESPERRT
+1	apps/satellite/list/src/main.rs	SET UTC
+1	src/ui/n8icons.rs	SETTINGS
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	SHIFT
+1	src/ui/n8icons.rs	SPECTRUM
+1	apps/settings/common.rs	SQL
+1	apps/spectrum/src/main.rs	ST
+1	apps/settings/common.rs	STE
+1	apps/settings/common.rs	STEP
+1	apps/settings/common.rs	STOP
+1	apps/satellite/common.rs	SW
+1	src/ui/n8icons.rs	Satel-|lit
+1	apps/settings/common.rs	Schrittweite im VFO
+1	apps/settings/common.rs	Seitentaste 1 kurz
+1	apps/settings/common.rs	Seitentaste 1 lang
+1	apps/settings/common.rs	Seitentaste 2 kurz
+1	apps/settings/common.rs	Seitentaste 2 lang
+1	apps/settings/common.rs	Seitentasten belegen
+1	apps/settings/common.rs	Sendebereich (CE HAM)
+1	src/ui/standby.rs	Senden auf 
+1	apps/settings/common.rs	Senden ganz sperren
+1	apps/settings/common.rs	Senden: aktive Seite/A/B
+1	apps/settings/common.rs	Sendezeit-Begrenzung
+1	apps/satellite/list/src/main.rs	Set LAT/LON in menu
+1	apps/satellite/list/src/main.rs	Set the UTC clock
+1	apps/aprs/src/main.rs	Signal
+1	src/ui/n8icons.rs	Spek-|trum
+1	apps/settings/common.rs	Sprachgesteuert senden
+1	apps/settings/common.rs	Sprachverschleierung
+1	apps/settings/common.rs	Squelch, Leistung, Ablage
+1	apps/settings/common.rs	Startmelodie
+1	apps/settings/common.rs	Stromsparen beim Empfang
+1	src/ui/n8icons.rs	Such-|lauf
+1	apps/settings/common.rs	Suchlauf-Fortsetzung
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	Sure? MENU
+1	apps/aprs/src/main.rs	Sync 
+2	apps/chanmgr/src/main.rs,apps/settings/common.rs	T-CTC
+1	apps/settings/common.rs	TDR
+1	apps/settings/common.rs	TDR-AB
+1	apps/settings/common.rs	TIME
+1	apps/satellite/list/src/main.rs	TLE 
+1	apps/settings/common.rs	TOT
+1	src/ui/standby.rs	TSQL
+1	src/ui/standby.rs	TSQL-R
+1	apps/chanmgr/src/main.rs	TUVtuv8
+2	apps/satellite/track/src/main.rs,src/ui/standby.rs	TX
+1	apps/settings/common.rs	TX TONE
+1	apps/settings/common.rs	TXINH
+1	apps/settings/common.rs	Tastentoene
+1	apps/satellite/list/src/main.rs	Time UTC
+1	src/ui/n8icons.rs	Ton-|Suche
+1	apps/settings/common.rs	Ton/DCS beim Empfang
+1	apps/settings/common.rs	Ton/DCS beim Senden
+1	src/ui/standby.rs	Tone
+1	apps/satellite/track/src/main.rs	U/D ADJ  MENU NEXT  EXIT CLOSE
+1	apps/satellite/track/src/main.rs	U/D SQL   MENU GAIN   BND W/N
+1	apps/search/src/main.rs	UHF
+1	src/ui/n8icons.rs	UKW-|Radio
+2	apps/settings/common.rs,src/device/radio.rs	UNLOCK
+1	src/ui/scan.rs	UP
+1	src/ui/scan.rs	UP/DN STEP  #/EXIT STOP
+1	src/ui/standby.rs	USB
+1	apps/satellite/list/src/main.rs	Upload with push_sat
+1	apps/settings/common.rs	VER
+1	src/ui/boot.rs	VERSION 
+1	src/ui/standby.rs	VFO
+1	apps/search/src/main.rs	VHF
+1	apps/fm/src/main.rs	VM CH/VFO  MENU SAVE
+2	apps/settings/common.rs,src/ui/standby.rs	VOX
+1	apps/settings/common.rs	VOX-Empfindlichkeit
+1	apps/settings/common.rs	VOX-Nachlaufzeit
+1	apps/settings/common.rs	VOXDLY
+1	apps/settings/common.rs	VOXLV
+1	apps/scanqt/src/main.rs	WAITING...
+1	apps/settings/common.rs	WERK
+3	apps/chanmgr/src/main.rs,apps/satellite/track/src/main.rs,apps/settings/common.rs	WIDE
+1	apps/settings/common.rs	WIDE/NAR
+1	apps/chanmgr/src/main.rs	WXYZwxyz9
+1	apps/aprs/src/main.rs	Warte auf APRS ...
+1	apps/settings/common.rs	Werkseinstellungen
+1	src/ui/boot.rs	YP07 
+1	apps/settings/common.rs	YP07 FD6818B
+1	src/ui/boot.rs	ZEILE 
+1	apps/settings/common.rs	Ziel-Kennung
+1	src/ui/standby.rs	Zuletzt 
+1	apps/settings/common.rs	Zwei Frequenzen hoeren
+1	apps/settings/common.rs	\x01FUNK
+1	apps/settings/common.rs	\x02DOPPELEMPFANG
+1	apps/settings/common.rs	\x03AUDIO
+1	apps/settings/common.rs	\x04ANZEIGE
+1	apps/settings/common.rs	\x05TASTEN
+1	apps/settings/common.rs	\x06KENNUNG (ANI)
+1	apps/settings/common.rs	\x07SYSTEM & INFO
+1	apps/settings/common.rs	\x08TON & SUCHLAUF
+1	src/main.rs	app: starting
+1	src/main.rs	applied
+1	src/main.rs	blank, using defaults
+1	src/main.rs	calibration {}
+1	apps/satellite/list/src/main.rs	d old
+2	apps/spectrum/src/main.rs,src/ui/standby.rs	dBm
+1	src/main.rs	fd6818 chip id = {chip_id:#06x} (expect 0x4829)
+1	src/main.rs	fd6818 init done
+1	apps/settings/common.rs	g_ani
+1	apps/settings/common.rs	g_audio
+1	apps/settings/common.rs	g_disp
+1	apps/settings/common.rs	g_dw
+1	apps/settings/common.rs	g_keys
+1	apps/settings/common.rs	g_radio
+1	apps/settings/common.rs	g_system
+1	apps/settings/common.rs	g_tone
+1	src/main.rs	lcd: init done
+1	src/app/overlay.rs	list cache
+2	src/app/overlay.rs,src/hal/stackprobe.rs	mov {}, sp
+2	apps/aprs/src/main.rs,apps/spectrum/src/main.rs	none
+2	src/drivers/fd6818b.rs,src/ui/boot.rs	nrf
+1	src/app/overlay.rs	overlay api called with no active dispatch
+1	src/main.rs	power key: shutdown detected, dropping PF6 latch
+1	src/main.rs	sclk={SCLK_HZ}Hz (HEXT+PLL, 16MHz crystal) baud={BAUD} div={div}
+1	apps/settings/common.rs	segment feature list disagrees with GROUP_SEG

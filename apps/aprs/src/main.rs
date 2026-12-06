@@ -71,7 +71,7 @@ const MODES: [(&[u8], u16); 5] = [
     (b"1200/2400a", 0x7C09),
     (b"1200/2400b", 0x7009),
     (b"1200/1800b", 0x3409),
-    (b"FSK 1,2k", 0x0001),
+    (b"FSK 1.2k", 0x0001),
 ];
 
 const FREQS: [u32; 2] = [144_800_000, 145_825_000];
@@ -408,16 +408,16 @@ fn nf_measure(api: &Api, st: &mut State) {
 
 fn draw_probe(api: &Api, st: &State) {
     let mut l = Line::new();
-    l.s(b"NF an PA0 (Mikro/VOX)");
+    l.s(b"AF on PA0 (mic/VOX)");
     l.show(api, 17, SKY, BLACK);
     let mut l = Line::new();
     l.s(b"Min ").u(st.nf_min as u32).s(b" Max ").u(st.nf_max as u32);
     l.show(api, 29, WHITE, BLACK);
     let mut l = Line::new();
-    l.s(b"Hub ").u((st.nf_max - st.nf_min) as u32).s(b"  ca. ").u(st.nf_hz).s(b" Hz");
+    l.s(b"Dev ").u((st.nf_max - st.nf_min) as u32).s(b"  ~   ").u(st.nf_hz).s(b" Hz");
     l.show(api, 41, if st.nf_max - st.nf_min > 60 { GREEN } else { WHITE }, BLACK);
     let mut l = Line::new();
-    l.s(b"Rate ").u(st.nf_rate).s(b"/s  ").s(if st.nf_sq { b"Signal" } else { b"Ruhe  " });
+    l.s(b"Rate ").u(st.nf_rate).s(b"/s  ").s(if st.nf_sq { b"Signal" } else { b"Idle  " });
     l.show(api, 53, GRAY, BLACK);
     // Kurve: 156 Werte, auf den Messbereich gestreckt
     (api.fill_rect)(0, 65, 160, 50, BLACK);
@@ -433,7 +433,7 @@ fn draw_probe(api: &Api, st: &State) {
         py = y;
     }
     let mut l = Line::new();
-    l.s(b"6 zurueck  0 Frequenz");
+    l.s(b"6 back  0 frequency");
     l.show(api, 117, GRAY, BLACK);
 }
 
@@ -541,29 +541,29 @@ fn draw(api: &Api) -> AppResult {
     l.show(api, 17, SKY, BLACK);
 
     let mut l = Line::new();
-    l.s(b"Sync ").u(st.syncs as u32).s(b" Daten ").u(st.captures as u32);
+    l.s(b"Sync ").u(st.syncs as u32).s(b" Data  ").u(st.captures as u32);
     l.s(b" CRC ").u(st.good as u32);
     l.show(api, 29, if st.good > 0 { GREEN } else { WHITE }, BLACK);
 
     let mut l = Line::new();
-    l.s(b"Pegel ").u(st.rssi as u32).s(b"  Abbruch ").u(st.timeouts as u32);
+    l.s(b"Level ").u(st.rssi as u32).s(b"  Abort   ").u(st.timeouts as u32);
     l.show(api, 41, GRAY, BLACK);
 
     // Rohbytes der letzten Aufnahme (zeigt, ob überhaupt Bits ankommen)
     let mut l = Line::new();
-    l.s(b"Roh");
+    l.s(b"Raw");
     for i in 0..7usize.min(st.raw_len as usize) {
         l.s(b" ").hex(st.raw[i]);
     }
     if st.raw_len == 0 {
-        l.s(b": noch nichts");
+        l.s(b": nothing yet");
     }
     l.show(api, 53, ORANGE, BLACK);
 
     (api.fill_rect)(0, 65, 160, 1, TITLE_BG);
     if st.count == 0 {
         let mut l = Line::new();
-        l.s(b"Warte auf APRS ...");
+        l.s(b"Waiting for APRS..");
         l.show(api, 68, GRAY, BLACK);
         for y in [80, 92, 104] {
             Line::new().show(api, y, WHITE, BLACK);
@@ -582,7 +582,7 @@ fn draw(api: &Api) -> AppResult {
         }
     }
     let mut l = Line::new();
-    l.s(b"1Mod 2Vst 3Pol 4Pre 6NF");
+    l.s(b"1Mod 2Gn 3Pol 4Pre 6AF");
     l.show(api, 117, GRAY, BLACK);
     AppResult::Continue
 }

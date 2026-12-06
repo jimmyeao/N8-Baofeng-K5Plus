@@ -464,13 +464,13 @@ impl SettingsGroup {
     /// Name mit Kennbyte vorn: der Kern zeichnet dafür das N8-Gruppensymbol.
     fn label(self) -> &'static str {
         match self {
-            SettingsGroup::Radio => "\x01FUNK",
-            SettingsGroup::Tone => "\x08TON & SUCHLAUF",
-            SettingsGroup::Dw => "\x02DOPPELEMPFANG",
+            SettingsGroup::Radio => "\x01RADIO",
+            SettingsGroup::Tone => "\x08TONE & SCAN",
+            SettingsGroup::Dw => "\x02DUAL WATCH",
             SettingsGroup::Sig => "\x03AUDIO",
-            SettingsGroup::Display => "\x04ANZEIGE",
-            SettingsGroup::Keys => "\x05TASTEN",
-            SettingsGroup::Ani => "\x06KENNUNG (ANI)",
+            SettingsGroup::Display => "\x04DISPLAY",
+            SettingsGroup::Keys => "\x05KEYS",
+            SettingsGroup::Ani => "\x06IDENT (ANI)",
             SettingsGroup::System => "\x07SYSTEM & INFO",
         }
     }
@@ -488,14 +488,14 @@ impl SettingsGroup {
 
     fn help(self) -> &'static str {
         match self {
-            SettingsGroup::Radio => "Squelch, Leistung, Ablage",
-            SettingsGroup::Tone => "CTCSS/DCS, Suchlauf",
-            SettingsGroup::Dw => "Zwei Frequenzen hoeren",
-            SettingsGroup::Sig => "Pieptoene, VOX, Roger",
-            SettingsGroup::Display => "Licht, Tastensperre",
-            SettingsGroup::Keys => "Seitentasten belegen",
-            SettingsGroup::Ani => "Kennung beim Senden",
-            SettingsGroup::System => "Band, Ort, Akku, Version",
+            SettingsGroup::Radio => "Squelch, power, offset",
+            SettingsGroup::Tone => "CTCSS/DCS, scan",
+            SettingsGroup::Dw => "Listen to two freqs",
+            SettingsGroup::Sig => "Beeps, VOX, roger",
+            SettingsGroup::Display => "Light, key lock",
+            SettingsGroup::Keys => "Assign side keys",
+            SettingsGroup::Ani => "ID sent on TX",
+            SettingsGroup::System => "Band, QTH, batt, version",
         }
     }
 
@@ -629,11 +629,11 @@ impl SettingItem {
             #[cfg(feature = "g_system")]
             BootSnd => "BOOTSND",
             #[cfg(feature = "g_system")]
-            Akku => "AKKU",
+            Akku => "BATT",
             #[cfg(feature = "g_system")]
             Info => "VER",
             #[cfg(feature = "g_system")]
-            Board => "PLATINE",
+            Board => "BOARD",
             #[cfg(feature = "g_system")]
             ChipId => "CHIPID",
             #[cfg(feature = "g_system")]
@@ -649,99 +649,99 @@ impl SettingItem {
         use SettingItem::*;
         match self {
             #[cfg(feature = "g_radio")]
-            Sql => "Rauschsperre 0-9",
+            Sql => "Squelch 0-9",
             #[cfg(feature = "g_radio")]
-            Step => "Schrittweite im VFO",
+            Step => "VFO step size",
             #[cfg(feature = "g_radio")]
-            Tot => "Sendezeit-Begrenzung",
+            Tot => "TX time limit",
             #[cfg(feature = "g_radio")]
-            Save => "Stromsparen beim Empfang",
+            Save => "Power saving on RX",
             #[cfg(feature = "g_radio")]
-            BusyLock => "Kein Senden wenn belegt",
+            BusyLock => "No TX when busy",
             #[cfg(feature = "g_radio")]
-            TxForbid => "Senden ganz sperren",
+            TxForbid => "Block TX entirely",
             #[cfg(feature = "g_radio")]
-            Wn => "Bandbreite weit/schmal",
+            Wn => "Bandwidth wide/narrow",
             #[cfg(feature = "g_radio")]
-            TxPr => "Kanal-Leistung L/M/H",
+            TxPr => "Channel power L/M/H",
             #[cfg(feature = "g_radio")]
-            PwrFix => "Feste Leistung (Schaetzw.)",
+            PwrFix => "Fixed power (estimated)",
             #[cfg(feature = "g_tone")]
-            RxCts => "Ton/DCS beim Empfang",
+            RxCts => "Tone/DCS on RX",
             #[cfg(feature = "g_tone")]
-            TxCts => "Ton/DCS beim Senden",
+            TxCts => "Tone/DCS on TX",
             #[cfg(feature = "g_radio")]
-            Sftd => "Ablage-Richtung +/-",
+            Sftd => "Offset dir. +/-",
             #[cfg(feature = "g_radio")]
-            Offse => "Ablage in MHz",
+            Offse => "Offset in MHz",
             #[cfg(feature = "g_tone")]
-            Scrm => "Sprachverschleierung",
+            Scrm => "Voice scrambler",
             #[cfg(feature = "g_tone")]
-            ScanMd => "Suchlauf-Fortsetzung",
+            ScanMd => "Scan resume mode",
             #[cfg(feature = "g_tone")]
-            Rit => "Feinabstimmung (USB)",
+            Rit => "Fine tuning (USB)",
             #[cfg(feature = "g_dw")]
-            Tdr => "A und B abwechselnd hoeren",
+            Tdr => "Listen A and B in turn",
             #[cfg(feature = "g_dw")]
-            TdrAb => "Senden: aktive Seite/A/B",
+            TdrAb => "TX: active side/A/B",
             #[cfg(feature = "g_audio")]
-            Beep => "Tastentoene",
+            Beep => "Key beeps",
             #[cfg(feature = "g_audio")]
-            Vox => "Sprachgesteuert senden",
+            Vox => "Voice-operated TX",
             #[cfg(feature = "g_audio")]
-            VoxLv => "VOX-Empfindlichkeit",
+            VoxLv => "VOX sensitivity",
             #[cfg(feature = "g_audio")]
-            VoxDly => "VOX-Nachlaufzeit",
+            VoxDly => "VOX hang time",
             #[cfg(feature = "g_audio")]
-            Rtone => "Relais-Rufton",
+            Rtone => "Repeater tone",
             #[cfg(feature = "g_audio")]
-            Tail => "Rauschen am Ende weg",
+            Tail => "Cut squelch tail",
             #[cfg(feature = "g_audio")]
-            Rptrl => "Relais-Nachlauf filtern",
+            Rptrl => "Filter repeater tail",
             #[cfg(feature = "g_audio")]
-            Roge => "Roger-Piep am Ende",
+            Roge => "Roger beep at end",
             #[cfg(feature = "g_audio")]
-            MicGn => "Mikrofon lauter/leiser",
+            MicGn => "Mic louder/quieter",
             #[cfg(feature = "g_disp")]
-            Abr => "Displaylicht aus nach",
+            Abr => "Backlight off after",
             #[cfg(feature = "g_disp")]
-            AutoLk => "Automatische Tastensperre",
+            AutoLk => "Automatic key lock",
             #[cfg(feature = "g_keys")]
-            Side1Short => "Seitentaste 1 kurz",
+            Side1Short => "Side key 1 short",
             #[cfg(feature = "g_keys")]
-            Side1Long => "Seitentaste 1 lang",
+            Side1Long => "Side key 1 long",
             #[cfg(feature = "g_keys")]
-            Side2Short => "Seitentaste 2 kurz",
+            Side2Short => "Side key 2 short",
             #[cfg(feature = "g_keys")]
-            Side2Long => "Seitentaste 2 lang",
+            Side2Long => "Side key 2 long",
             #[cfg(feature = "g_keys")]
-            BandShort => "Band-Taste kurz",
+            BandShort => "Band key short",
             #[cfg(feature = "g_keys")]
-            BandLong => "Band-Taste lang",
+            BandLong => "Band key long",
             #[cfg(feature = "g_ani")]
-            AniTx => "Kennung beim Senden",
+            AniTx => "ID sent on TX",
             #[cfg(feature = "g_ani")]
-            AniCall => "Ziel-Kennung",
+            AniCall => "Target ID",
             #[cfg(feature = "g_system")]
-            FLock => "Sendebereich (CE HAM)",
+            FLock => "TX range (CE HAM)",
             #[cfg(feature = "g_system")]
-            Lat => "Breitengrad (Satellit)",
+            Lat => "Latitude (satellite)",
             #[cfg(feature = "g_system")]
-            Lon => "Laengengrad (Satellit)",
+            Lon => "Longitude (satellite)",
             #[cfg(feature = "g_system")]
-            BattCal => "Akkuanzeige abgleichen",
+            BattCal => "Calibrate batt. gauge",
             #[cfg(feature = "g_system")]
-            BootSnd => "Startmelodie",
+            BootSnd => "Boot melody",
             #[cfg(feature = "g_system")]
-            Akku => "Akkuspannung jetzt",
+            Akku => "Batt. voltage now",
             #[cfg(feature = "g_system")]
             Info => "Firmware-Version",
             #[cfg(feature = "g_system")]
-            Board => "Platine, Funkchip",
+            Board => "Board, radio chip",
             #[cfg(feature = "g_system")]
-            ChipId => "Funkchip-Kennung",
+            ChipId => "Radio chip ID",
             #[cfg(feature = "g_system")]
-            Reset => "Werkseinstellungen",
+            Reset => "Factory defaults",
             #[allow(unreachable_patterns)]
             _ => "",
         }
@@ -1762,14 +1762,14 @@ fn value_text_for(
             match current_value(api, st, item) {
                 1 => "A",
                 2 => "B",
-                _ => "AKTIVE SEITE",
+                _ => "ACTIVE SIDE",
             },
         ),
         #[cfg(feature = "g_radio")]
         PwrFix => write_str(
             out,
             match current_value(api, st, item) {
-                0 => "KANAL L/M/H",
+                0 => "CHAN L/M/H",
                 i => PWR_LABEL[i as usize - 1],
             },
         ),
@@ -1870,7 +1870,7 @@ fn value_text_for(
             let v = current_value(api, st, item);
             let mut w = Out::new(out);
             if v == 0 {
-                w.str("WERK");
+                w.str("DFLT");
             } else {
                 let d = v - 8;
                 w.byte(if d < 0 { b'-' } else { b'+' });
@@ -2005,7 +2005,7 @@ fn draw(api: &Api) -> AppResult {
     // Titel, dann \x1f und die Hilfezeile (der Kern zeichnet sie unten)
     let mut title_buf = [0u8; 48];
     let (title, help) = match &state.phase {
-        Phase::Groups { index } => ("EINSTELLUNGEN", SETTINGS_GROUPS[*index].help()),
+        Phase::Groups { index } => ("SETTINGS", SETTINGS_GROUPS[*index].help()),
         Phase::Items(st) => (&st.group.label()[1..], st.item().help()),
         _ => ("", ""),
     };
