@@ -274,14 +274,13 @@ impl<'a> App<'a> {
                     state[half * 3 + 2],
                 ])
                 .min(MAX_CHANNEL_NUM);
+                s.channel_num = num;
                 if is_channel && !storage.is_channel_empty(num) {
                     let ch = storage.read_channel(num);
                     s.load_channel(num, &ch);
                 }
                 s.cfg.modulation = modulation_from_raw(state[6 + half]);
-                if s.vfo_chan == ChVfoMode::Channel {
-                    s.auto_modulation();
-                }
+                s.auto_modulation();
             }
         }
 
@@ -561,6 +560,20 @@ impl<'a> App<'a> {
     }
 
     pub fn save_channel_state(&mut self) {
+        let buf = self.channel_state_buf();
+        self.storage.save_channel_state(&buf);
+    }
+
+    /// The K5-Plus knob cuts power without a soft shutdown, so persist
+    /// channel/VFO mode and modulation as soon as a key changes them.
+    fn save_channel_state_if_changed(&mut self) {
+        let buf = self.channel_state_buf();
+        if self.storage.load_channel_state() != Some(buf) {
+            self.storage.save_channel_state(&buf);
+        }
+    }
+
+    fn channel_state_buf(&self) -> [u8; 8] {
         let mut buf = [0u8; 8];
         for (half, s) in self.sides.iter().enumerate() {
             buf[half * 3] = matches!(s.vfo_chan, ChVfoMode::Channel) as u8;
@@ -569,7 +582,7 @@ impl<'a> App<'a> {
             buf[half * 3 + 2] = bytes[1];
             buf[6 + half] = modulation_to_raw(s.cfg.modulation);
         }
-        self.storage.save_channel_state(&buf);
+        buf
     }
 
     pub(super) fn refresh_channel_display(&mut self, num: u16) {
@@ -807,8 +820,13 @@ impl<'a> App<'a> {
     // key dispatch
     pub fn poll_keys(&mut self, syst: &mut SYST) {
         self.keypad.poll(syst);
+        let mut any = false;
         while let Some(ev) = self.keypad.pop_event() {
             keys::dispatch(self, syst, ev);
+            any = true;
+        }
+        if any && !self.transmitting {
+            self.save_channel_state_if_changed();
         }
     }
 

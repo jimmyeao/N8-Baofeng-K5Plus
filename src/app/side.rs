@@ -81,6 +81,7 @@ impl Side {
             subaudio_rx: self.cfg.subaudio_rx,
             ani_target: self.ani_target,
         };
+        self.auto_modulation();
         self.refresh_cfg_freqs();
     }
 

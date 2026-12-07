@@ -37,6 +37,7 @@ pub(super) fn step(app: &mut App, syst: &mut SYST, up: bool) {
             } else {
                 s.rx_freq_hz.saturating_sub(step_hz)
             };
+            s.auto_modulation();
             s.refresh_cfg_freqs();
             app.save_vfo();
         }
@@ -89,6 +90,7 @@ pub(super) fn commit_input(app: &mut App, syst: &mut SYST) {
         ChVfoMode::Vfo => {
             let s = &mut app.sides[app.master];
             s.rx_freq_hz = value * 1000;
+            s.auto_modulation();
             s.refresh_cfg_freqs();
             app.save_vfo();
             sync_watching_to_master(app, syst);
