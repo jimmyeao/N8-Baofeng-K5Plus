@@ -279,6 +279,9 @@ impl<'a> App<'a> {
                     s.load_channel(num, &ch);
                 }
                 s.cfg.modulation = modulation_from_raw(state[6 + half]);
+                if s.vfo_chan == ChVfoMode::Channel {
+                    s.auto_modulation();
+                }
             }
         }
 

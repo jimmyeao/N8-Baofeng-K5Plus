@@ -2,7 +2,7 @@ use super::{
     power_from_raw, power_to_raw, subaudio_from_code, subaudio_to_code,
     ChVfoMode,
 };
-use crate::device::radio::{ChannelConfig, Power, SubAudio};
+use crate::device::radio::{ChannelConfig, Modulation, Power, SubAudio};
 use crate::flash_map::{self, addr};
 
 #[derive(Clone, Copy)]
@@ -110,7 +110,20 @@ impl Side {
         self.cfg.subaudio_tx = backup.subaudio_tx;
         self.cfg.subaudio_rx = backup.subaudio_rx;
         self.ani_target = backup.ani_target;
+        self.auto_modulation();
         self.refresh_cfg_freqs();
+    }
+
+    /// Channels store no AM/FM flag, so pick the mode from the frequency:
+    /// VHF airband (108-137 MHz) and UHF military airband (225-400 MHz) are
+    /// AM. Leaving the airband turns AM back to FM; USB is left as set.
+    pub fn auto_modulation(&mut self) {
+        let f = self.rx_freq_hz;
+        if (108_000_000..137_000_000).contains(&f) || (225_000_000..400_000_000).contains(&f) {
+            self.cfg.modulation = Modulation::Am;
+        } else if self.cfg.modulation == Modulation::Am {
+            self.cfg.modulation = Modulation::Fm;
+        }
     }
 
     pub fn load_channel(&mut self, num: u16, ch: &flash_map::Channel) {
@@ -124,6 +137,7 @@ impl Side {
         self.cfg.subaudio_tx = subaudio_from_code(ch.tx_dcs_cts_num);
         self.cfg.subaudio_rx = subaudio_from_code(ch.rx_dcs_cts_num);
         self.name = ch.name;
+        self.auto_modulation();
         self.refresh_cfg_freqs();
     }
 
