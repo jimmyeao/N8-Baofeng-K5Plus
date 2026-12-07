@@ -1,5 +1,5 @@
 use super::{
-    power_from_raw, power_to_raw, subaudio_from_code, subaudio_to_code,
+    modulation_to_raw, power_from_raw, power_to_raw, subaudio_from_code, subaudio_to_code,
     ChVfoMode,
 };
 use crate::device::radio::{ChannelConfig, Modulation, Power, SubAudio};
@@ -85,18 +85,38 @@ impl Side {
         self.refresh_cfg_freqs();
     }
 
+    /// The VFO record also carries this side's channel/VFO mode, channel
+    /// number and modulation in otherwise unused bytes 12, 13 and 18. In
+    /// channel mode the VFO fields come from the backup, so the channel's
+    /// own frequency never overwrites the VFO.
     pub fn to_vfo_bytes(&self) -> [u8; addr::VFO_SIZE as usize] {
+        let ch = self.vfo_chan == ChVfoMode::Channel;
+        let b = self.vfo_backup;
         let mut vfo =
             flash_map::VfoMode::from_bytes(&[0u8; addr::VFO_SIZE as usize]);
-        vfo.set_freq_deci_hz(self.rx_freq_hz / 10);
-        vfo.set_offset_deci_hz(self.offset_hz / 10);
-        vfo.set_wide_narrow(!self.cfg.wide_band);
-        vfo.tx_power = power_to_raw(self.cfg.power);
-        vfo.rx_dcs_cts_num = subaudio_to_code(self.cfg.subaudio_rx);
-        vfo.tx_dcs_cts_num = subaudio_to_code(self.cfg.subaudio_tx);
-        vfo.set_freq_dir(self.freq_dir);
-        vfo.set_ani_target(self.ani_target);
-        vfo.to_bytes()
+        if ch {
+            vfo.set_freq_deci_hz(b.rx_freq_hz / 10);
+            vfo.set_offset_deci_hz(b.offset_hz / 10);
+            vfo.set_wide_narrow(!b.wide_band);
+            vfo.tx_power = power_to_raw(b.power);
+            vfo.rx_dcs_cts_num = subaudio_to_code(b.subaudio_rx);
+            vfo.tx_dcs_cts_num = subaudio_to_code(b.subaudio_tx);
+            vfo.set_freq_dir(b.freq_dir);
+            vfo.set_ani_target(b.ani_target);
+        } else {
+            vfo.set_freq_deci_hz(self.rx_freq_hz / 10);
+            vfo.set_offset_deci_hz(self.offset_hz / 10);
+            vfo.set_wide_narrow(!self.cfg.wide_band);
+            vfo.tx_power = power_to_raw(self.cfg.power);
+            vfo.rx_dcs_cts_num = subaudio_to_code(self.cfg.subaudio_rx);
+            vfo.tx_dcs_cts_num = subaudio_to_code(self.cfg.subaudio_tx);
+            vfo.set_freq_dir(self.freq_dir);
+            vfo.set_ani_target(self.ani_target);
+        }
+        let mut out = vfo.to_bytes();
+        out[12..14].copy_from_slice(&self.channel_num.to_le_bytes());
+        out[18] = 0x80 | (modulation_to_raw(self.cfg.modulation) << 1) | ch as u8;
+        out
     }
 
     pub fn restore_vfo_from_backup(&mut self) {

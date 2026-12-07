@@ -262,25 +262,19 @@ impl<'a> App<'a> {
                 if vfo.freq_deci_hz() != 0 {
                     s.load_vfo(&vfo);
                 }
-            }
-        }
-
-        // Restore each side's last active mode (VFO vs Channel) + modulation
-        if let Some(state) = storage.load_channel_state() {
-            for (half, s) in sides.iter_mut().enumerate() {
-                let is_channel = state[half * 3] != 0;
-                let num = u16::from_le_bytes([
-                    state[half * 3 + 1],
-                    state[half * 3 + 2],
-                ])
-                .min(MAX_CHANNEL_NUM);
-                s.channel_num = num;
-                if is_channel && !storage.is_channel_empty(num) {
-                    let ch = storage.read_channel(num);
-                    s.load_channel(num, &ch);
+                // Restore last channel/VFO mode, channel and modulation
+                let st = bytes[18];
+                if st & 0x80 != 0 {
+                    let num = u16::from_le_bytes([bytes[12], bytes[13]])
+                        .min(MAX_CHANNEL_NUM);
+                    s.channel_num = num;
+                    if st & 1 != 0 && !storage.is_channel_empty(num) {
+                        let ch = storage.read_channel(num);
+                        s.load_channel(num, &ch);
+                    }
+                    s.cfg.modulation = modulation_from_raw((st >> 1) & 3);
+                    s.auto_modulation();
                 }
-                s.cfg.modulation = modulation_from_raw(state[6 + half]);
-                s.auto_modulation();
             }
         }
 
@@ -559,30 +553,10 @@ impl<'a> App<'a> {
         self.storage.save_vfo_raw(&buf);
     }
 
+    /// Mode/channel/modulation live in the VFO record (see
+    /// `Side::to_vfo_bytes`); saving is skipped when nothing changed.
     pub fn save_channel_state(&mut self) {
-        let buf = self.channel_state_buf();
-        self.storage.save_channel_state(&buf);
-    }
-
-    /// The K5-Plus knob cuts power without a soft shutdown, so persist
-    /// channel/VFO mode and modulation as soon as a key changes them.
-    fn save_channel_state_if_changed(&mut self) {
-        let buf = self.channel_state_buf();
-        if self.storage.load_channel_state() != Some(buf) {
-            self.storage.save_channel_state(&buf);
-        }
-    }
-
-    fn channel_state_buf(&self) -> [u8; 8] {
-        let mut buf = [0u8; 8];
-        for (half, s) in self.sides.iter().enumerate() {
-            buf[half * 3] = matches!(s.vfo_chan, ChVfoMode::Channel) as u8;
-            let bytes = s.channel_num.to_le_bytes();
-            buf[half * 3 + 1] = bytes[0];
-            buf[half * 3 + 2] = bytes[1];
-            buf[6 + half] = modulation_to_raw(s.cfg.modulation);
-        }
-        buf
+        self.save_vfo();
     }
 
     pub(super) fn refresh_channel_display(&mut self, num: u16) {
@@ -826,7 +800,7 @@ impl<'a> App<'a> {
             any = true;
         }
         if any && !self.transmitting {
-            self.save_channel_state_if_changed();
+            self.save_vfo();
         }
     }
 
