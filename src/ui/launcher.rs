@@ -51,9 +51,9 @@ where
     let index = app.launcher_index();
     // N8: ohne aufgespielte Apps zeigt das Menü nur EMPTY – dann sagen, was zu tun ist
     let title = if app.launcher_no_apps() {
-        "MENUE\x1fApps im Flasher aufspielen"
+        "MENU\x1fInstall apps via flasher"
     } else {
-        "MENUE"
+        "MENU"
     };
     let mut source = LauncherSource(app);
     draw_list(lcd, title, &mut source, index, false, cache);

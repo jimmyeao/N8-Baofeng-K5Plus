@@ -336,13 +336,13 @@ pub fn for_group(tag: u8) -> Option<&'static Icon> {
 
 /// Apps im Menü: interner Name, deutscher Kachelname (`|` = Umbruch), Icon
 static APPS: [(&str, &str, &Icon); 7] = [
-    ("FM", "UKW-|Radio", &FM),
-    ("CHANMGR", "Kanaele", &CHANNELS),
-    ("SATELLITE", "Satel-|lit", &SATELLITE),
-    ("SCANQT", "Ton-|Suche", &SCAN_TONE),
-    ("SEARCH", "Such-|lauf", &SEARCH),
-    ("SETTINGS", "Ein-|stellen", &SETTINGS),
-    ("SPECTRUM", "Spek-|trum", &SPECTRUM),
+    ("FM", "FM|Radio", &FM),
+    ("CHANMGR", "Chan-|nels", &CHANNELS),
+    ("SATELLITE", "Satel-|lite", &SATELLITE),
+    ("SCANQT", "Tone|Scan", &SCAN_TONE),
+    ("SEARCH", "Search", &SEARCH),
+    ("SETTINGS", "Set-|tings", &SETTINGS),
+    ("SPECTRUM", "Spec-|trum", &SPECTRUM),
 ];
 
 /// Icon und deutscher Kachelname zum Namen einer App (wie er im Menü steht).

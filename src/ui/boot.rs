@@ -47,20 +47,20 @@ where
 {
     clear(lcd);
     n8icons::draw_mark(lcd, 4, 3);
-    line(lcd, "NEUSTART NACH FEHLER", &FONT_6X10, 26, AMBER);
+    line(lcd, "RESTART AFTER ERROR", &FONT_6X10, 26, AMBER);
     n8icons::gradient(lcd, 0, 30, SCREEN_W, 1);
     let what = match kind {
         crate::hal::crash::KIND_FAULT => "HARDFAULT",
-        crate::hal::crash::KIND_PANIC => "PANIK",
+        crate::hal::crash::KIND_PANIC => "PANIC",
         _ => "APP",
     };
     line(lcd, what, &FONT_9X18_BOLD, 52, ALERT);
     let mut v: TextBuf<24> = TextBuf::new();
     if kind != crate::hal::crash::KIND_APP {
-        v.write_str("ADRESSE ").ok();
+        v.write_str("ADDRESS ").ok();
         crate::ui::num(&mut v, addr, 8, b'0', 16);
     } else {
-        v.write_str("ZEILE ").ok();
+        v.write_str("LINE  ").ok();
         crate::ui::dec(&mut v, addr, 0);
     }
     line(lcd, v.as_str(), &FONT_6X10, 72, FG);
@@ -69,7 +69,7 @@ where
     v.write_str(crate::app::FIRMWARE_VERSION).ok();
     line(lcd, v.as_str(), &FONT_6X10, 88, n8icons::N8_SKY);
     let mut v: TextBuf<24> = TextBuf::new();
-    v.write_str("FEHLER NR. ").ok();
+    v.write_str("ERROR NO. ").ok();
     crate::ui::dec(&mut v, count, 0);
     line(lcd, v.as_str(), &FONT_6X10, 104, AMBER);
     let mut v: TextBuf<24> = TextBuf::new();

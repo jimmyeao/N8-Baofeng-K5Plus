@@ -484,16 +484,16 @@ fn nf_measure(api: &Api, st: &mut State) {
 
 fn draw_probe(api: &Api, st: &State) {
     let mut l = Line::new();
-    l.s(b"NF an PA0 (Mikro/VOX)");
+    l.s(b"AF on PA0 (mic/VOX)");
     l.show(api, 17, SKY, BLACK);
     let mut l = Line::new();
     l.s(b"Min ").u(st.nf_min as u32).s(b" Max ").u(st.nf_max as u32);
     l.show(api, 29, WHITE, BLACK);
     let mut l = Line::new();
-    l.s(b"Hub ").u((st.nf_max - st.nf_min) as u32).s(b"  ca. ").u(st.nf_hz).s(b" Hz");
+    l.s(b"Dev ").u((st.nf_max - st.nf_min) as u32).s(b"  ~   ").u(st.nf_hz).s(b" Hz");
     l.show(api, 41, if st.nf_max - st.nf_min > 60 { GREEN } else { WHITE }, BLACK);
     let mut l = Line::new();
-    l.s(b"Rate ").u(st.nf_rate).s(b"/s  ").s(if st.nf_sq { b"Signal" } else { b"Ruhe  " });
+    l.s(b"Rate ").u(st.nf_rate).s(b"/s  ").s(if st.nf_sq { b"Signal" } else { b"Idle  " });
     l.show(api, 53, GRAY, BLACK);
     // Kurve: 156 Werte, auf den Messbereich gestreckt
     (api.fill_rect)(0, 65, 160, 50, BLACK);
@@ -509,7 +509,7 @@ fn draw_probe(api: &Api, st: &State) {
         py = y;
     }
     let mut l = Line::new();
-    l.s(b"6 zurueck  0 Frequenz");
+    l.s(b"6 back  0 frequency");
     l.show(api, 117, GRAY, BLACK);
 }
 
@@ -608,7 +608,7 @@ fn draw(api: &Api) -> AppResult {
     (api.fill_rect)(0, 0, 160, 14, TITLE_BG);
     let mut t = Line::new();
     let f = FREQS[st.freq as usize] / 1000;
-    t.s(b"APRS-Test ").u(f / 1000).s(b".");
+    t.s(b"APRS test ").u(f / 1000).s(b".");
     let k = f % 1000;
     t.s(&[b'0' + (k / 100) as u8, b'0' + (k / 10 % 10) as u8, b'0' + (k % 10) as u8]);
     t.s(if st.wide { b" FM" } else { b" NFM" });
@@ -633,33 +633,33 @@ fn draw(api: &Api) -> AppResult {
 
     // Rohbytes der letzten Aufnahme (zeigt, ob überhaupt Bits ankommen)
     let mut l = Line::new();
-    l.s(b"Roh");
+    l.s(b"Raw");
     for i in 0..7usize.min(st.raw_len as usize) {
         l.s(b" ").hex(st.raw[i]);
     }
     if st.raw_len == 0 {
-        l.s(b": noch nichts");
+        l.s(b": nothing yet");
     }
     l.show(api, 53, ORANGE, BLACK);
 
     (api.fill_rect)(0, 65, 160, 1, TITLE_BG);
     if st.count == 0 {
         let mut l = Line::new();
-        l.s(b"Warte auf APRS ...");
+        l.s(b"Waiting for APRS..");
         l.show(api, 68, GRAY, BLACK);
         let mut l = Line::new();
         let mut l2 = Line::new();
         if st.auto {
-            l.s(b"Auto ").u(st.combo as u32 + 1).s(b"/").u(COMBOS as u32).s(b", 20 s je");
+            l.s(b"Auto ").u(st.combo as u32 + 1).s(b"/").u(COMBOS as u32).s(b", 20 s ea");
             let (i, h) = best(st);
             if h > 0 {
-                l2.s(b"Beste: Rx").u((i & 7) as u32).s(b" Bw").u(BWS[(i >> 3) & 3] as u32);
+                l2.s(b"Best: Rx").u((i & 7) as u32).s(b" Bw").u(BWS[(i >> 3) & 3] as u32);
                 l2.s(if i >> 5 != 0 { b" 01" } else { b" FE" }).s(b" Sync ").u(h as u32);
             } else {
-                l2.s(b"noch kein Sync");
+                l2.s(b"no sync yet");
             }
         } else {
-            l.s(b"9 = Auto-Suche starten");
+            l.s(b"9 = start auto search");
         }
         l.show(api, 80, if st.auto { YELLOW } else { GRAY }, BLACK);
         l2.show(api, 92, GREEN, BLACK);
@@ -678,7 +678,7 @@ fn draw(api: &Api) -> AppResult {
         }
     }
     let mut l = Line::new();
-    l.s(b"1Rx 7Bw 8Syn 9Auto 6NF");
+    l.s(b"1Rx 7Bw 8Syn 9Auto 6AF");
     l.show(api, 117, GRAY, BLACK);
     AppResult::Continue
 }

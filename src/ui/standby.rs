@@ -262,8 +262,8 @@ where
     fill(lcd, 2, BIG_BOTTOM + 1, SCREEN_W - 4, 1, SKY);
     // Tastenzeile wie beim N8-GD-88
     fill(lcd, 0, SOFT_TOP, SCREEN_W, SCREEN_H - SOFT_TOP, SOFT_BG);
-    text(lcd, "MENU Menue", &FONT_5X8, 3, SOFT_TOP + 8, DIM);
-    text_right(lcd, "A/B Wechsel", &FONT_5X8, SCREEN_W - 3, SOFT_TOP + 8, DIM);
+    text(lcd, "MENU Menu", &FONT_5X8, 3, SOFT_TOP + 8, DIM);
+    text_right(lcd, "A/B Switch", &FONT_5X8, SCREEN_W - 3, SOFT_TOP + 8, DIM);
     draw_scale(lcd);
 
     draw_flags(lcd, app);
@@ -346,9 +346,9 @@ where
     // Hinweiskarte zuletzt, damit sie über der fertigen Anzeige liegt
     if overlay_active {
         if app.tx_prohibited() {
-            draw_overlay(lcd, "SENDEN GESPERRT", ALERT);
+            draw_overlay(lcd, "TX INHIBITED", ALERT);
         } else {
-            draw_overlay(lcd, "KEINE KANAELE", AMBER);
+            draw_overlay(lcd, "NO CHANNELS", AMBER);
         }
     }
 }
@@ -483,7 +483,7 @@ fn tone_text(app: &app::App, i: usize, t: &mut TextBuf<16>) {
     let (rx, tx) = (app.side_subaudio_rx(i), app.side_subaudio_tx(i));
     let (sa, prefix) = match (rx, tx) {
         (SubAudio::None, SubAudio::None) => return,
-        (SubAudio::None, tx) => (tx, "Ton "),
+        (SubAudio::None, tx) => (tx, "TX "),
         (rx, _) => (rx, ""),
     };
     t.write_str(prefix).ok();
@@ -752,7 +752,7 @@ where
         fill(lcd, x, PANEL_TOP, SCREEN_W - x, PANEL_H, back);
         if m.noise {
             // Rauschpegel als S-Wert: grau, mit Hinweis darüber
-            text_right(lcd, "Rausch", &FONT_5X8, SCREEN_W - RIGHT_MARGIN, SCALE_BASE, DIM);
+            text_right(lcd, "Noise", &FONT_5X8, SCREEN_W - RIGHT_MARGIN, SCALE_BASE, DIM);
         }
         text_right(lcd, v.as_str(), &FONT_9X18_BOLD, SCREEN_W - RIGHT_MARGIN, top + h, color);
         let mut d: TextBuf<8> = TextBuf::new();
@@ -921,7 +921,7 @@ where
         render_tx_timer(lcd, app);
     } else {
         let rx = app.is_monitor() || app.rssi_open();
-        let (label, bg, fg) = if rx { ("RX", GREEN, STATUS_FG) } else { ("RUHE", STATUS_FG, STATUS_BG) };
+        let (label, bg, fg) = if rx { ("RX", GREEN, STATUS_FG) } else { ("IDLE", STATUS_FG, STATUS_BG) };
         fill(lcd, 0, 0, x - 2, STATUS_HEIGHT, bg);
         text(lcd, label, &FONT_6X10, 3, baseline, fg);
     }
@@ -949,7 +949,7 @@ where
 /// Funkdienst der Frequenz für die Statuszeile (wie „AFU“ beim N8-GD-88)
 fn band_tag(f: u32) -> &'static str {
     match f / 1000 {
-        144_000..=145_999 | 430_000..=439_999 => "AFU",
+        144_000..=145_999 | 430_000..=439_999 => "HAM",
         446_000..=446_200 => "PMR",
         149_000..=149_120 => "FN",
         _ => "",

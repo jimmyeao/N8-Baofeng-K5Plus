@@ -380,7 +380,7 @@ fn draw_grid<D>(
         return;
     }
     // Fußzeile: Hilfe zum gewählten Eintrag oder die Tastenbelegung
-    draw_footer(lcd, if footer.is_empty() { "1-8 oeffnen  EXIT zurueck" } else { footer }, SCREEN_H - FOOT_H);
+    draw_footer(lcd, if footer.is_empty() { "1-8 open  EXIT back" } else { footer }, SCREEN_H - FOOT_H);
     cache.title = Some(TitleKey::of(title));
     cache.selected = Some(selected);
     cache.total = Some(total);
