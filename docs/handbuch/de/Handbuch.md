@@ -2,14 +2,14 @@
 title: "N8-K5Plus"
 subtitle: "Handbuch – offene Firmware im N8-Design für das Baofeng K5Plus"
 lang: de
-version: "0.13.3"
+version: "0.14.4"
 ---
 
 <p align="center"><img src="../../../assets/brand/n8-k5plus-banner.png" width="520" alt="N8 K5Plus"></p>
 
 # N8-K5Plus – Handbuch
 
-Version 0.13.3 · für das Baofeng K5Plus bzw. UV-5RM mit Platine **YP07** – und **experimentell** für Platine **NRF** (5RH10W-V05)
+Version 0.14.4 · für das Baofeng K5Plus bzw. UV-5RM mit Platine **YP07** – und **experimentell** für Platine **NRF** (5RH10W-V05)
 
 Dieses Handbuch beschreibt alles vom Prüfen des Geräts bis zum ersten Durchgang. Wer nur schnell
 loslegen will, findet die Kurzfassung in der [Anleitung](../../anleitung/de/README.md). Als PDF liegt
@@ -516,21 +516,21 @@ kurz das Absturzprotokoll (Kapitel 10.1).
   <img src="../../screenshots/bereit-kanal.png" width="320" alt="Bereitschaftsanzeige: VFO A groß, VFO B schlank">
 </p>
 
-Seit 0.12.0 ist die Anzeige aufgebaut wie beim **N8-GD-88**: Die **aktive Seite** (zum Senden gewählt) steht
+Seit 0.12.0 ist die Anzeige aufgebaut wie beim **N8-GD-88**, seit 0.14.0 genau wie dessen Hauptanzeige – nur
+analog statt DMR, in den Farben des GD-88 auf blassem Dunkelblau. Die **aktive Seite** (zum Senden gewählt) steht
 **groß** oben, die andere **schlank** darunter. **A/B** tauscht die beiden.
 
 | Bereich | Bedeutung |
 |---|---|
-| Statuszeile | in N8-Blau wie beim N8-GD-88. Links der Zustand: `RUHE`, `RX` grün beim Empfang, beim Senden die Sendezeit rot. Danach – wo beim GD-88 `DMR` steht – die **Bandbreite** (`FM`, `NFM`, im Flugfunk `AM`) und die **Leistung** (`LOW`/`MID`/`HIGH` oder fest, z. B. `0.5W`) des aktiven Kanals, dann `DUAL` bei Zweikanal-Überwachung, `VOX`, `PS` Stromsparen und das Schloss bei Tastensperre; rechts das Akkusymbol. Die Spannung in Volt steht seit 0.12.1 in den System-Details (Kapitel 9.8) |
-| **großer Kanal** (oben) | Kennung `A`/`B` (N8-Blau, grün bei Empfang, rot beim Senden), `VFO` oder Kanalnummer `M001` und der **Kanalname**. Darunter die **Frequenz groß und fett**, dahinter `MHz` und rechts die Ablage (z. B. `-7.6M`, `+600k`) |
-| Chipzeile | wie beim N8-GD-88 unter der Frequenz: Ton (`Tone`, `TSQL`, `DTCS` …), `R` bei Umkehr, Bandbreite und die **Leistung** in Farbe (`LOW` grün, `MID` gelb, `HIGH` rot, feste Leistung blau) |
-| **S-Meter groß** | Skala `1 3 5 7 9 +20` wie am Original-Meter, 13 Segmente (grün bis S9, gelb/rot darüber). Rechts die S-Stufe (`S0` … `S9`, `S9+12` = 12 dB über S9) und darüber der Pegel in **dBm**. Es misst **nur, solange die Rauschsperre offen ist** (oder MONITOR); danach bleibt der **Spitzenwert grau** stehen, bis wieder ein Signal kommt (seit 0.13.1). Beim Senden zeigt `M` rot den Mikrofonpegel und rechts `TX` |
-| **schlanker Kanal** (unten) | Kennung, `VFO`/Kanalnummer, Name, Frequenz und ein **eigenes schmales S-Meter** mit S-Stufe und dBm – live in Farbe, wenn dort gerade empfangen wird, sonst grau der letzte Spitzenwert dieser Seite; `--`, solange auf ihr noch kein Signal war |
-| Signalzeile | `Empfang auf A -81dBm` grün, solange ein Signal da ist; danach `Zuletzt B -28dBm`, das über 60 s von Weiß zu Grau verblasst; `Senden auf A` rot beim Senden, `Noch kein Signal` am Anfang. Im DTMF-Wählmodus stehen hier die gewählten Ziffern |
-| Tastenzeile | `MENU Menue` und `A/B Wechsel` wie beim N8-GD-88 |
+| Statuszeile | in Himmelblau. Links der Zustand: `RUHE`, `RX` grün beim Empfang, beim Senden die Sendezeit rot. Danach – wo beim GD-88 `DMR AFU` steht – die **Bandbreite** (`FM`, `NFM`, im Flugfunk `AM`) und der **Funkdienst** der Frequenz (`AFU` Amateurfunk 2 m/70 cm, `PMR`, `FN` Freenet), dann `DUAL` (braun) bei Zweikanal-Überwachung, `VOX`, `PS` Stromsparen und das Schloss bei Tastensperre; rechts das Akkusymbol. Die Spannung in Volt steht in den System-Details (Kapitel 9.8) |
+| **großer Kanal** (oben) | Kennung `A`/`B` (blau, grün bei Empfang, rot beim Senden), Kanalnummer oder `VFO` in Blau und der **Kanalname**; rechts die Plakette `RX` (grün) bzw. `TX` (rot). Darunter die **Frequenz groß und fett** (grün bei Empfang, rot beim Senden), dahinter `MHz` und rechts die **Leistung** (`LOW`/`MID`/`HIGH` oder fest, z. B. `0.5W`) |
+| Analogzeile | wo beim GD-88 ID und Sprechgruppe stehen: **Ton** (`CTCSS 88.5`, `DCS 023N`, `Ton 67.0` = nur beim Senden), **Ablage** (`-7.6M`, `+600k`) und `R` bei Umkehr – ohne Ablage und Ton `Simplex`. Rechts der Pegel in **dBm** |
+| **S-Meter-Feld** | Skala `1 3 5 7 9 +40`, 13 Segmente (grün bis S9, bernstein darüber), rechts groß die S-Stufe (`S9+12` = 12 dB über S9). **Mit Signal** (Rauschsperre offen oder MONITOR) farbig. **Ohne Signal** zeigt es den **Rauschpegel**: Segmente in Graustufen, der S-Wert grau mit `Rausch` darüber (z. B. `S4`) – so sieht man, wie ruhig die Frequenz ist. Beim Senden zeigt `M` rot den Mikrofonpegel und rechts `TX` |
+| **schlanker Kanal** (unten) | zwei Zeilen wie beim GD-88: Kennung (umrandet), Nummer, Name und Frequenz; darunter Ton/Ablage, rechts Betriebsart und Leistung. Darunter das **eigene S-Meter** mit S-Stufe und dBm: farbig bei Signal, sonst `--` – den Rauschpegel zeigt seit 0.14.1 nur Kanal A |
+| Tastenzeile | `MENU Menue` und `A/B Wechsel` wie beim N8-GD-88. Im DTMF-Wählmodus stehen die Ziffern in der Analogzeile |
 
 Die S-Stufen folgen der IARU-Skala für VHF/UHF: **S9 = −93 dBm**, **6 dB je S-Stufe**, darunter bis
-**S0 (≤ −141 dBm)**; darüber zählt die Anzeige dB über S9.
+**S0 (≤ −141 dBm)**; darüber zählt die Anzeige dB über S9. Menü und Apps bleiben schwarz.
 
 ### 5.3 Empfangen und Senden
 
@@ -542,16 +542,13 @@ Die S-Stufen folgen der IARU-Skala für VHF/UHF: **S9 = −93 dBm**, **6 dB je S
 Beim **Empfang** erscheint `RX` in Grün, die Kennung des Kanals wird grün, und sein S-Meter zeigt S-Stufe
 und dBm (`S9+12` heißt 12 dB über S9). Beim **Senden** werden Kennung und Frequenz rot, oben links läuft die
 Sendezeit, und das S-Meter zeigt mit `M` den Mikrofonpegel – rote Balken bis etwa zur Mitte sind ideal.
-Das S-Meter steigt sofort und fällt sanft ab (geglättet), damit es nicht springt. **Seit 0.13.1** misst es
-nur bei offener Rauschsperre – vorher zeigte es dauernd das Grundrauschen und beim Doppelempfang veraltete
-Werte. Endet das Signal, bleibt der **Spitzenwert grau** auf dem S-Meter dieser Seite stehen; auch nach Menü
-oder App ist er wieder da.
+Das S-Meter steigt sofort und fällt sanft ab (geglättet), damit es nicht springt.
 
-<p align="center"><img src="../../screenshots/letztes-signal.png" width="320" alt="Letztes Signal mit verblassender Markierung"></p>
+<p align="center"><img src="../../screenshots/rauschpegel.png" width="320" alt="Rauschpegel in Graustufen"></p>
 
-Ist das Signal weg, zeigt die Signalzeile das **letzte Signal** mit Seite und höchstem Pegel, z. B.
-`Zuletzt B -28dBm`. Der Text **verblasst langsam über 60 Sekunden** von Weiß zu Grau – so sieht man auf
-einen Blick, wie lange das Signal her ist. Ein neues Signal setzt die Anzeige neu.
+**Ohne Signal** zeigt das S-Meter von Kanal A (oben) seit 0.14.0 den **Rauschpegel**: grau abgestufte Segmente und den S-Wert grau
+mit dem Hinweis `Rausch` (hier `S4` bei −122 dBm). Er wird geglättet, damit er nicht flackert. Steigt das Rauschen
+deutlich, liegt meist eine Störung in der Nähe. Die frühere Signalzeile (`Zuletzt B …`) gibt es nicht mehr.
 
 ### 5.4 Zweikanal-Überwachung und Flugfunk
 
@@ -580,7 +577,7 @@ PTT eine rote Karte **SENDEN GESPERRT**. Das gelbe Schloss oben links zeigt die 
 |---|---|---|
 | **PTT** | senden, solange gedrückt | – |
 | **0–9** | Frequenz (VFO) bzw. Kanalnummer eingeben – nach der letzten Ziffer wird übernommen | – |
-| **▲ / ▼** | Frequenz um einen Schritt bzw. nächster Kanal | schnell durchlaufen |
+| **▲ / ▼** | Frequenz um einen Schritt bzw. nächster Kanal | nach 1 s ein Schritt, ab 1,5 s schnell durchlaufen |
 | **MENU** | **N8-Menü** öffnen; bei begonnener Kanaleingabe übernehmen | – |
 | **EXIT** | Eingabe löschen; im Menü zurück | im DTMF-Wählmodus: beenden |
 | **V/M** | zwischen VFO und Kanalbetrieb wechseln | – |
@@ -590,6 +587,13 @@ PTT eine rote Karte **SENDEN GESPERRT**. Das gelbe Schloss oben links zeigt die 
 | **Seitentaste 1 / 2, BAND/SCAN** | frei belegbar (Kapitel 9.6), Standard: Seitentaste 1 = FM-Radio, Seitentaste 2 = Taschenlampe, SCAN = Suchlauf | frei belegbar |
 
 Bei gesperrten Tasten gehen nur noch die Seitentasten und das lange Drücken von **\***.
+
+**Sicherung gegen hängenden Träger (seit 0.14.3):** Beim Senden liest die Firmware die PTT-Leitung in jeder
+Schleife und wertet sie in Fenstern von etwa 100 ms aus. Eine gedrückte PTT ist dabei durchgehend gedrückt. Ist
+sie in weniger als der Hälfte der Abfragen gedrückt, endet das Senden – auch wenn Störungen beim Senden die
+Leitung kurz nach Masse ziehen und das normale Loslassen deshalb nicht erkannt wird. VOX und Ruftontaste halten
+das Senden nur, solange sie wirklich aktiv sind. Zusätzlich empfiehlt sich `TOT` (Einstellung 03), z. B. 60 s,
+als zweite Grenze. Bleibt die rote Sendezeit trotzdem stehen, bitte melden.
 
 ---
 
@@ -603,9 +607,15 @@ Schritten (`STEP`) weiterdrehen.
 
 ### 7.2 Kanäle
 
-Mit **V/M** in den Kanalbetrieb (`M001` …). Kanalnummer dreistellig eingeben oder mit **▲/▼** wählen.
-Kanäle anlegen, umbenennen und löschen geht in der App **CHANMGR** (Kapitel 8). Angezeigt werden immer
+Mit **V/M** in den Kanalbetrieb. Kanalnummer dreistellig eingeben (`0 0 1` = Kanal 1) oder kurz mit
+**MENU** übernehmen (`1` **MENU** = Kanal 1), oder mit **▲/▼** wählen – leere Plätze werden übersprungen,
+nach dem letzten belegten Kanal geht es wieder bei dem ersten weiter.
+Kanäle anlegen, umbenennen und löschen geht in der App **CHANMGR** (Kapitel 8.3). Angezeigt werden immer
 Kanalname und Frequenz.
+
+**Seit 0.14.2 zählen die Kanäle überall ab 1** – am Gerät, in der Kanalverwaltung und im Kanal-Editor des
+N8-Flashers ist *Kanal 1* derselbe Speicherplatz (vorher zeigte das Gerät ihn als `0`). Und ▲/▼ springen
+nicht mehr gelegentlich zwei Kanäle weiter (Tastenprellen, siehe 8.3).
 
 ### 7.3 Relais
 
@@ -697,24 +707,28 @@ Offen ist, ob das Modem die APRS-Töne 1200/2200 Hz versteht – es ist für 120
 | Zeile | Bedeutung |
 |---|---|
 | Titel | `APRS-Test 144.800 FM` – Frequenz und Bandbreite |
-| blau | Modem-Art, Verstärkung `V0–V3`, Präambeltyp `P0–P3`, Polarität `FE`/`01` |
+| blau | Modem: RX-Art `Rx0–Rx7`, Bandbreite `Bw0/1/3/4`, Verstärkung `V0–V3`, Präambeltyp `P0–P3`, Polarität `FE`/`01`, Sync-Länge `Sync4`/`Sync2` |
 | `Sync` | so oft hat das Modem die Flags erkannt – **das erste Zeichen, dass Bits ankommen** |
-| `Daten` | Aufnahmen aus dem Modem |
+| `Dat` | Aufnahmen aus dem Modem |
 | `CRC` | Pakete mit gültiger Prüfsumme (grün, sobald eins da ist) |
-| `Pegel`, `Abbruch` | Empfangspegel (Rohwert); Aufnahmen, die nach 2,5 s abgebrochen wurden |
+| `Sq` | so oft hat die Rauschsperre geöffnet (seit 0.14.4). Zählt `Sq` bei jedem Signal hoch, kommen die Meldungen des Funkchips an; bleibt es bei 0, liegt das Problem vor dem Modem |
+| Pegel | Empfangspegel in dBm mit Balken, seit 0.14.4 in jeder Runde neu (grün ab −110 dBm) |
 | `Roh` | die ersten Rohbytes der letzten Aufnahme (orange) |
-| unten | das gewählte Paket: `1/2 QUELLE>ZIEL`, darunter der Text |
+| unten | das gewählte Paket: `1/2 QUELLE>ZIEL`, darunter der Text; ohne Paket der Stand der Auto-Suche |
 
 | Taste | Wirkung |
 |---|---|
-| `1` | Modem-Art: `1200/1800`, `1200/2400a`, `1200/2400b`, `1200/1800b`, `FSK 1,2k` |
+| `1` | RX-Art 0–7 (Start: 5 wie das MDC der Firmware) |
+| `7` | RX-Bandbreite 0, 1, 3, 4 |
+| `8` | Sync-Länge 4 oder 2 Byte |
+| `9` | **Auto-Suche** ein/aus: probiert alle 64 Kombinationen aus RX-Art, Bandbreite und Polarität je 20 s durch und merkt sich, wo `Sync` kommt (`Beste: …`) |
 | `2` | Verstärkung V0–V3 |
 | `3` | Polarität des Sync-Worts (`FE` oder `01`) |
 | `4` | Präambeltyp P0–P3 |
 | `5` | FM (breit) / NFM (schmal) |
 | `6` | **NF-Messung** an PA0 ein/aus (seit 0.13.2, siehe unten) |
 | `0` | Frequenz: 144,800 MHz (APRS) / 145,825 MHz (ISS) |
-| ▲/▼ | durch die letzten sechs Pakete blättern |
+| ▲/▼ | durch die letzten vier Pakete blättern |
 | **MENU** | Zähler zurücksetzen |
 | **EXIT** | zurück ins Menü |
 
@@ -733,7 +747,9 @@ dann ist ein echter APRS-Decoder in Software möglich. Bleibt alles ruhig, geht 
 **So testen:** Gerät in Reichweite eines APRS-Digipeaters oder i-Gates (in Deutschland meist alle paar Minuten ein
 Paket auf 144,800 MHz), App starten und warten. Bei einem Paket hört man das typische Schnarren aus dem Lautsprecher.
 
-1. Steigt **`Sync`**, kommen Bits an. Dann zuerst mit `1` und `2` die Einstellung suchen, bei der **`CRC`** steigt.
+1. Zuerst auf **`Sq`** achten: Es muss bei jedem Paket hochzählen. Dann die **Auto-Suche** (`9`) starten und das
+   Gerät eine gute halbe Stunde liegen lassen (eine Runde dauert 21 Minuten). Steht danach `Beste: …` da, diese Werte
+   mit `1`, `7` und `3` fest einstellen und mit `2` die Verstärkung suchen, bei der **`CRC`** steigt.
 2. Bleibt `Sync` bei 0, obwohl man Pakete hört: `3` (Polarität) und `4` (Präambeltyp) durchprobieren, je ein paar
    Pakete lang.
 3. Bitte die Kombination notieren, bei der `Sync` oder `CRC` steigt (oder ein Foto der Anzeige schicken) – daraus
@@ -763,6 +779,30 @@ und Pegel des Spitzenwerts, beim Mithören `RX` in Grün; die zweite Zeile zeigt
   Messung und jedem Bild zusätzlich 2 ms zu warten – der Analyzer misst damit gut die Hälfte mehr pro Sekunde.
 - Der **Wasserfall** wird in Scheiben von 8 Zeilen gezeichnet statt in einem Stück – die Kurve stockt nicht
   mehr, wenn ein Durchlauf fertig ist.
+
+### 8.3 Kanalverwaltung (CHANMGR, seit 0.14.2 mit Nummern)
+
+Die App **CHANMGR** (Kachel 2) zeigt alle belegten Kanäle als Liste: vorn die **Kanalnummer ab 1** (wie im
+Kanal-Editor), dahinter der Name – hat ein Kanal keinen Namen, steht dort die Frequenz. Leere Plätze fehlen
+in der Liste, deshalb können Nummern springen (z. B. `003`, `005`). Ganz unten steht **+ NEW** für einen neuen Kanal.
+
+<p align="center">
+  <img src="../../screenshots/kanalliste.png" width="240" alt="Kanalliste: Anfang mit Kanal 1">
+  <img src="../../screenshots/kanalliste-ende.png" width="240" alt="Kanalliste: Ende mit + NEW">
+</p>
+
+| Taste | Wirkung |
+|---|---|
+| **▲ / ▼** | einen Eintrag weiter – kurz, lang (1 s) und im Dauerlauf (ab 1,5 s). Über **+ NEW** hinaus geht es oben weiter |
+| **MENU** | Kanal öffnen (Frequenz, Ablage, Töne, Leistung, Name …, unten *SAVE*/*DELETE*) bzw. auf **+ NEW** neuen Kanal anlegen |
+| **EXIT** | zurück ins Menü |
+
+**Was 0.14.2 repariert:** Die Tasten wurden nur zweimal hintereinander (etwa alle 2 ms) abgefragt. Prellte eine
+Taste beim Loslassen etwas länger, zählte das als zweiter Druck – ▲/▼ sprangen dann ab und zu **zwei Kanäle**
+weiter, und oben in der Liste landete man statt auf Kanal 1 gleich bei **+ NEW** am Ende. Jetzt muss eine Taste
+**20 ms ruhig** anstehen, bevor sie zählt. Außerdem ging ein Druck von 1 bis 1,5 s ganz verloren; jetzt
+schaltet auch er einen Schritt. Der Simulator spielt die Liste bei jedem Build mit ▲/▼ durch und bricht ab,
+wenn ein Kanal fehlt oder Kanal 1 nicht erreichbar ist.
 
 ## 9. Einstellungen
 

@@ -389,6 +389,7 @@ fn main() -> ! {
         if let Some(level) = app.radio_mut().poll_ptt() {
             app.set_ptt(&mut cp.SYST, level);
         }
+        app.ptt_failsafe(&mut cp.SYST);
 
         let _ = hal::uptime::now32();
 
@@ -399,7 +400,6 @@ fn main() -> ! {
                 real_tick10_last.wrapping_add(n10.wrapping_mul(100));
             app.poll_tot(&mut cp.SYST, n10);
             app.poll_clock(n10);
-            app.poll_signal_age(n10);
             app.poll_no_channels_notice(n10);
         }
 
