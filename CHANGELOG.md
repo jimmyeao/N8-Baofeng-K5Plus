@@ -1,5 +1,94 @@
 # Änderungen
 
+## 0.14.4 – 2026-12-09
+
+APRS-Test überarbeitet nach Daniels erstem Versuch („es kommt noch nichts, Pegel zu langsam“).
+
+- **Pegel jede Runde neu:** in dBm mit Balken, nur diese Zeile wird neu gezeichnet – keine Verzögerung mehr.
+- **Modem frei einstellbar** statt fünf fester Voreinstellungen: RX-Art 0–7 (`1`), Bandbreite (`7`), Sync-Länge
+  4/2 Byte (`8`), dazu wie bisher Verstärkung (`2`), Polarität (`3`) und Präambeltyp (`4`).
+- **Auto-Suche (`9`):** probiert alle 64 Kombinationen aus RX-Art, Bandbreite und Polarität je 20 s durch und zeigt
+  die Kombination mit den meisten Sync-Treffern. Einfach liegen lassen, während APRS-Pakete kommen.
+- **Diagnose `Sq`:** zählt, wie oft die Rauschsperre öffnet – über denselben Meldeweg des Funkchips wie das Modem.
+  Bleibt `Sq` bei 0, kommen die Meldungen gar nicht an.
+- **NF-Messung schneller** (doppelt so oft, kürzere Messung).
+- Nur die App ändert sich. Im N8-Flasher **Apps aufspielen** reicht. Flashen ist endgültig.
+## 0.14.3 – 2026-12-09
+
+Fehlerbehebung nach Daniels Test von 0.14.1: Der Träger blieb beim Senden weiter stehen, die rote Sendezeit lief weiter.
+
+- **Neue PTT-Auswertung beim Senden:** Die Firmware sah die PTT nach dem Loslassen weiter als gedrückt. Der Sende-
+  und PTT-Code ist derselbe wie in 0.12, deshalb ist die wahrscheinlichste Ursache, dass die PTT-Leitung (geteilt mit
+  dem Empfangsdraht der Programmierbuchse) beim Senden durch HF kurz nach Masse gezogen wird. Dann kommen nie vier
+  ruhige Abfragen in Folge zustande, und auch die Sicherung aus 0.14.1 brauchte 50 ungestörte Abfragen. Jetzt zählt
+  die Firmware in Fenstern von 50 Abfragen (≈ 100 ms): Ist die PTT in weniger als der Hälfte gedrückt, endet das Senden.
+  Eine wirklich gedrückte PTT liest sich durchgehend als gedrückt.
+- **VOX und Ruftontaste** halten das Senden nur noch, solange sie wirklich aktiv sind (VOX eingeschaltet bzw. Ton läuft).
+  Ein hängengebliebener Merker kann das Senden nicht mehr festhalten.
+- Handbuch Kapitel 6: Abschnitt zur Sicherung und Tipp `TOT` als zweite Grenze.
+- Firmware 61 288 Byte (YP07) / 61 120 Byte (NRF), Grenze 61 440.
+
+**Bitte am Gerät prüfen:** mehrmals kurz und lang senden, mit kleiner und großer Leistung. Am Gerät noch ungetestet.
+Apps müssen nicht neu aufgespielt werden. Flashen ist endgültig.
+
+## 0.14.2 – 2026-12-08
+
+Fehlerbehebung nach Daniels Meldung: Kanalliste lässt sich nicht sauber durchschalten, Kanal 1 nicht erreichbar.
+
+- **Keine übersprungenen Kanäle mehr:** Die Tasten zählten schon nach zwei gleichen Abfragen (≈ 2–4 ms). Prellen
+  beim Loslassen ergab so ab und zu einen zweiten Druck – ▲/▼ sprangen zwei Kanäle weiter, in der Kanalliste
+  landete man oben statt auf Kanal 1 bei *+ NEW*. Jetzt muss eine Taste **20 ms ruhig** anstehen (gilt für alle Tasten).
+- **Langer Druck auf ▲/▼** (1 bis 1,5 s) schaltet jetzt einen Schritt, statt verloren zu gehen – auf der
+  Hauptanzeige und in der Kanalverwaltung.
+- **Kanäle zählen ab 1** wie im Kanal-Editor: Speicherplatz 0 heißt am Gerät jetzt *Kanal 1* (vorher `0`), die
+  Eingabe `0 0 1` bzw. `1` **MENU** ruft ihn auf. Gilt für Hauptanzeige, Suchlauf und Kanalverwaltung.
+- **Kanalverwaltung:** Jede Zeile zeigt vorn die **Kanalnummer** (`001 S20 ANRUF`), ohne Namen die Frequenz.
+- Simulator: die echte Kanalverwaltung wird mit ▲/▼ durchgespielt und geprüft (bricht den Build ab, wenn ein
+  Kanal fehlt), neue Bildschirmfotos `kanalliste.png` und `kanalliste-ende.png`.
+- Firmware 61 248 Byte (YP07) / 61 080 Byte (NRF), Grenze 61 440.
+
+**Bitte am Gerät prüfen:** ▲/▼ auf der Hauptanzeige und in *Kanaele* mehrmals durchschalten. Die App
+**Kanaele (CHANMGR)** muss neu aufgespielt werden (N8-Flasher → *Apps aufspielen*). Flashen ist endgültig.
+
+## 0.14.1 – 2026-12-06
+
+Fehlerbehebung nach Daniels erstem Test von 0.14.0.
+
+- **Hängender Träger beim Senden:** Zwei Absicherungen.
+  - Die **Bandweiche** des Funkchips wird wieder in zwei Schritten geschaltet wie im Original. Die
+    Ein-Schritt-Fassung aus 0.13.1 war am Gerät nicht erprobt und ist der einzige Eingriff in den Sende-/Empfangsweg seit 0.12.
+  - Neue **PTT-Sicherung:** Sendet das Gerät noch, obwohl die PTT seit mindestens 100 ms losgelassen ist
+    (und weder VOX, Ruftontaste noch eine App senden), beendet die Firmware das Senden selbst.
+- **Rauschpegel nur bei Kanal A** (dem großen Kanal oben). Der zweite Kanal zeigt nur echte Signale, sonst `--`.
+- Firmware 61 116 Byte (YP07) / 61 008 Byte (NRF), Grenze 61 440.
+
+**Bitte am Gerät prüfen:** mehrmals kurz und lang senden, auch mit Doppelempfang. Apps müssen nicht neu
+aufgespielt werden. Flashen ist endgültig.
+
+## 0.14.0 – 2026-12-06
+
+Hauptanzeige nach Daniels Vorlage: genau wie beim **N8-GD-88**, nur **analog** statt DMR.
+
+- **Statuszeile:** Zustand (`RUHE`/`RX`/Sendezeit), Bandbreite und **Funkdienst** der Frequenz (`AFU` für
+  2 m/70 cm, `PMR`, `FN`) statt `DMR AFU`, `DUAL` in Braun, Akku rechts. Die Leistung steht jetzt neben der Frequenz.
+- **Großer Kanal:** Kennung, Kanalnummer in Blau und Name, rechts die Plakette **`RX`** (grün) bzw. **`TX`** (rot);
+  Frequenz groß, **grün beim Empfang**, rot beim Senden, dahinter `MHz`, rechts die **Leistung** in Weiß.
+- **Analogzeile** (beim GD-88 ID/TG): Ton als Klartext (`CTCSS 88.5`, `DCS 023N`, `Ton 67.0`), Ablage (`-7.6M`),
+  `R` bei Umkehr, sonst `Simplex`; rechts der Pegel in dBm.
+- **S-Meter-Feld** wie beim GD-88: Skala `1 3 5 7 9 +40`, grün bis S9, Bernstein darüber, rechts groß der S-Wert.
+- **Rauschpegel:** Ohne Signal zeigt das S-Meter das Grundrauschen **in Graustufen** und **als S-Wert** (grau, mit
+  `Rausch` darüber, geglättet). Gilt für den gehörten Kanal und beim Doppelempfang für beide Seiten.
+- **Zweiter Kanal** zweizeilig: umrandete Kennung, Nummer, Name und Frequenz; darunter Ton/Ablage, Betriebsart und
+  Leistung; eigenes S-Meter.
+- **Signalzeile entfällt** (`Empfang auf A`/`Zuletzt B`); dafür ist mehr Platz für die Analogzeile. Der gehaltene
+  Spitzenwert aus 0.13.1 ist dadurch ebenfalls weg.
+- **Farben aus der Vorlage:** Hintergrund blasses Dunkelblau #172943, Himmelblau #5AC9FF, Grün #34C962,
+  Bernstein #FFB100, Grau #9BA8BC. Menü und Apps bleiben schwarz.
+- Firmware 61 036 Byte (YP07) / 60 924 Byte (NRF), Grenze 61 440.
+
+**Wichtig:** Apps müssen nicht neu aufgespielt werden. Am Gerät bitte prüfen, ob das Dunkelblau ruhig wirkt.
+Flashen ist endgültig.
+
 ## 0.13.3 – 2026-12-06
 
 Kanal-Editor: Relais nach QTH-Locator direkt von **repeatermap.de** – ohne Zugangsschlüssel.

@@ -58,7 +58,7 @@ Sonst so:
 4. Die Sicherheitsfrage mit `ja` beantworten und warten bis `succeed!`. Kabel und Gerät dabei nicht berühren.
 
 Danach startet das Gerät direkt in der Bereitschaft (ohne Startbildschirm): **VFO A groß**, **VFO B schlank**,
-je Kanal ein S-Meter (S0–S9+dB, dBm) – es misst, solange ein Signal da ist, danach bleibt der Spitzenwert grau stehen. Oben in der Statuszeile stehen `FM`/`NFM` und die Leistung des aktiven Kanals;
+je Kanal ein S-Meter (S0–S9+dB, dBm) – farbig bei Signal, ohne Signal der Rauschpegel in Graustufen mit S-Wert. Seit 0.14.0 sieht die Anzeige aus wie die Hauptanzeige des N8-GD-88 (analog). Oben in der Statuszeile stehen `FM`/`NFM` und der Funkdienst (`AFU`, `PMR`, `FN`), die Leistung rechts neben der Frequenz;
 die Akkuspannung in Volt zeigt *Einstellungen* → *System & Info* → `43 AKKU`.
 
 <p align="center"><img src="../../screenshots/bereit-kanal.png" width="300" alt="N8-Bereitschaft"></p>
@@ -97,7 +97,7 @@ Das N8-Menü ist wie beim N8-GD-88 aufgebaut: nummerierte Kacheln, **Ziffer 1–
 | 1–8 (im Menü) | Kachel direkt öffnen | – |
 | V/M | VFO ↔ Kanal | – |
 | A/B | Seite wechseln | – |
-| ▲ / ▼ | Schritt / Kanal | schnell |
+| ▲ / ▼ | Schritt / Kanal (Kanäle zählen ab 1 wie im Kanal-Editor) | nach 1 s ein Schritt, ab 1,5 s schnell |
 | \* | DTMF-Wahl | Tastensperre |
 | # | – | Suchlauf |
 | EXIT | Eingabe löschen / zurück | – |
@@ -109,6 +109,9 @@ Das N8-Menü ist wie beim N8-GD-88 aufgebaut: nummerierte Kacheln, **Ziffer 1–
 
 ## Wenn etwas schiefgeht
 
+- **Sender geht nach dem Loslassen der PTT nicht aus** (rote Sendezeit läuft weiter): Seit 0.14.3 wertet die
+  Firmware die PTT beim Senden in 100-ms-Fenstern aus und beendet das Senden auch bei Störungen auf der Leitung.
+  Als zweite Grenze `TOT` (Einstellung 03) z. B. auf 60 s stellen. Bleibt es trotzdem hängen: ausschalten und melden.
 - Zeigt das Gerät beim Einschalten **NEUSTART NACH FEHLER**, ist es zuvor durch einen Fehler neu gestartet.
   Bild abfotografieren (Fehlerart, Adresse, Version) und als Issue melden – nach 8 s geht es normal weiter
   ([Handbuch 10.1](../../handbuch/de/Handbuch.md#101-absturzprotokoll)).
